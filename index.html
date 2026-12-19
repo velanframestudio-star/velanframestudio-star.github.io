@@ -72,6 +72,7 @@
       </a>
 
       <nav class="hidden items-center gap-7 text-sm font-medium text-slate-200 md:flex">
+        <a href="#top" class="transition hover:text-[#E4C15A]">Showreel</a>
         <a href="#work" class="transition hover:text-[#E4C15A]">Selected Work</a>
         <a href="#services" class="transition hover:text-[#E4C15A]">Services</a>
         <a href="#process" class="transition hover:text-[#E4C15A]">Process</a>
@@ -89,6 +90,7 @@
     <!-- Mobile Nav Drawer -->
     <div id="mobileMenu" class="hidden border-t border-[#C59B27]/20 bg-[#081222] px-4 py-4 md:hidden">
       <div class="flex flex-col gap-3 text-sm font-medium text-slate-100">
+        <a href="#top" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5">Showreel</a>
         <a href="#work" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5">Selected Work</a>
         <a href="#services" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5">Services</a>
         <a href="#process" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5">Process</a>
@@ -131,7 +133,7 @@
             Watch Agency Showreel
           </button>
           <a href="#work" class="inline-flex items-center gap-2 rounded-full border border-[#C59B27]/40 bg-[#102038]/80 px-6 py-3.5 text-sm font-medium text-white transition hover:border-[#E4C15A] hover:text-[#E4C15A]">
-            Explore 14 Films
+            Explore 16 Films
             <i data-lucide="arrow-down-right" class="h-4 w-4"></i>
           </a>
         </div>
@@ -202,7 +204,7 @@
         </p>
       </div>
       <div id="portfolioCount" class="text-xs font-medium tracking-wider text-[#E4C15A] uppercase">
-        Showing 14 of 14 Films
+        Showing 16 of 16 Films
       </div>
     </div>
 
@@ -522,15 +524,25 @@
   </div>
 
   <script>
+    const SHOWREEL = {
+      id: 'w2WQjhrdDIs',
+      title: 'VelanFrame Studio — Official Agency Showreel',
+      category: 'Showreel',
+      aspect: '9:16',
+      duration: '0:30',
+      desc: 'Flagship agency reel spanning luxury fashion, jewellery, real estate, 3D tech, and hospitality.',
+      url: 'https://youtube.com/shorts/w2WQjhrdDIs'
+    };
+
     const VIDEOS = [
       {
-        id: 'w2WQjhrdDIs',
-        title: 'VelanFrame Studio — Official Agency Showreel',
-        category: 'Showreel',
+        id: 'sy5opvXj2hw',
+        title: 'Flicka Silk Touch — D2C Skincare Commercial',
+        category: 'Product',
         aspect: '9:16',
-        duration: '0:30',
-        desc: 'Flagship agency reel spanning luxury fashion, jewellery, real estate, 3D tech, and hospitality.',
-        url: 'https://youtube.com/shorts/w2WQjhrdDIs'
+        duration: '0:15',
+        desc: '15-second vertical D2C skincare concept ad featuring studio cream-splash visuals, realistic dewy-skin transformation, and crisp English VO.',
+        url: 'https://youtube.com/shorts/sy5opvXj2hw'
       },
       {
         id: 'lAIcSC4gjQI',
@@ -562,16 +574,34 @@
       {
         id: 'PjjQRZkXFiM',
         title: 'OnePlus Nord Buds 4 — 3D Exploded Product Ad',
-        category: 'Product & Tech',
+        category: 'Tech',
         aspect: '9:16',
         duration: '0:16',
         desc: 'Precision 3D hardware breakdown with macro acoustic drivers and synchronized bass sound design.',
         url: 'https://youtube.com/shorts/PjjQRZkXFiM'
       },
       {
+        id: '5gEBLU0P9yI',
+        title: 'Titan AiRA Smartwatch — 3D Product Commercial',
+        category: 'Tech',
+        aspect: '9:16',
+        duration: '0:16',
+        desc: 'Sleek 3D wearable tech commercial spotlighting metallic watch craftsmanship, AMOLED display glow, and synced English VO.',
+        url: 'https://youtube.com/shorts/5gEBLU0P9yI'
+      },
+      {
+        id: 'TTvlrwGhURg',
+        title: 'OnePlus Bullets Wireless Z3 — 3D Audio Commercial',
+        category: 'Tech',
+        aspect: '9:16',
+        duration: '0:15',
+        desc: 'Dynamic 3D neckband product showcase built for high-retention paid social ads with crisp English VO and bass SFX.',
+        url: 'https://youtube.com/shorts/TTvlrwGhURg'
+      },
+      {
         id: 'ffRRgPlphiI',
         title: 'Aura Botanicals Vitamin C Serum — Transformation',
-        category: 'Product & Tech',
+        category: 'Product',
         aspect: '9:16',
         duration: '0:08',
         desc: 'High-retention Before & After skincare ad transforming an everyday vanity shot into a luxury studio splash.',
@@ -580,7 +610,7 @@
       {
         id: 'MskAQdFDtV4',
         title: 'Artisanal Sweets & Filter Coffee — Transformation',
-        category: 'Product & Tech',
+        category: 'Product',
         aspect: '9:16',
         duration: '0:08',
         desc: 'Seamless F&B transformation from casual counter packaging to an upscale luxury hospitality experience.',
@@ -674,7 +704,7 @@
       }
     ];
 
-    const CATEGORIES = ['All', 'Showreel', 'Real Estate', 'Product & Tech', 'Fashion & Bridal', 'Jewellery', 'Storytelling'];
+    const CATEGORIES = ['All', 'Product', 'Real Estate', 'Tech', 'Fashion & Bridal', 'Jewellery', 'Storytelling'];
     let activeCategory = 'All';
 
     function renderFilters() {
@@ -847,9 +877,8 @@
       renderGrid();
       renderFaqs();
 
-      const showreel = VIDEOS[0];
-      document.getElementById('heroShowreelBtn').addEventListener('click', () => openVideoModal(showreel));
-      document.getElementById('heroCardPlayBtn').addEventListener('click', () => openVideoModal(showreel));
+      document.getElementById('heroShowreelBtn').addEventListener('click', () => openVideoModal(SHOWREEL));
+      document.getElementById('heroCardPlayBtn').addEventListener('click', () => openVideoModal(SHOWREEL));
 
       document.getElementById('closeModalBtn').addEventListener('click', closeVideoModal);
       document.getElementById('videoModal').addEventListener('click', (e) => {
