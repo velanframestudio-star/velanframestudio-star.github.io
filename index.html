@@ -90,12 +90,18 @@ body.motion-paused .marquee-track,body.playing-inline .marquee-track{animation-p
 
 .inline-player{position:relative;background:#000;border-radius:5px;overflow:hidden;isolation:isolate}
 .inline-player iframe{width:100%;height:100%;display:block;border:0;position:absolute;inset:0}
-.inline-player .close-inline{position:absolute;right:8px;top:8px;z-index:5;border:1px solid var(--gold-light);border-radius:4px;background:#060D1AE8;color:var(--gold-soft);font-size:.77rem;padding:6px 10px}
-.inline-player .close-inline:focus-visible{outline-offset:2px}
+/* Playback controls occupy the existing caption row, outside the YouTube iframe. */
+.inline-controlbar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;flex-shrink:0}
+.inline-controlbar>.eyebrow{min-width:0;overflow-wrap:anywhere}
+.close-inline{position:static;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid var(--gold-light);border-radius:5px;background:var(--navy2);color:var(--gold-soft);font-size:.77rem;font-weight:600;line-height:1.15;min-height:34px;padding:6px 9px;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.inline-controlbar .close-inline,.film-meta.inline-controls-open .close-inline{margin-left:auto}
+.film-meta.inline-controls-open{flex-wrap:wrap}
+@media(max-width:800px){.close-inline{min-height:40px;padding:7px 10px}}
+.close-inline:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
 .inline-player::after{display:none!important}
 .inline-player.film-window{width:100%;aspect-ratio:16/9}
 .inline-player.poster{display:block}
-.inline-player .close-inline:hover{background:var(--gold-light);color:var(--night)}
+.close-inline:hover{background:var(--gold-light);color:var(--night)}
 
 /* One complete desktop panel per scroll step; all pricing and contact terms stay readable. */
 @media(min-width:801px){
@@ -678,12 +684,12 @@ function buildMobileFilmDeck(group,films){
   if(horizontal){suppressClickUntil=Date.now()+650;if(!cancelled&&Math.abs(dx)>30)go(state.index+(dx<0?1:-1),true);else paint()}else paint();
   state.nextAt=Date.now()+3600}
  // Native touch handling is independent of pointer capture and autoplay pause.
- deck.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('iframe,.inline-player'))return;const t=e.changedTouches[0];begin(t.identifier,t.clientX,t.clientY,'touch')},{passive:true});
+ deck.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('iframe,.inline-player,.close-inline'))return;const t=e.changedTouches[0];begin(t.identifier,t.clientX,t.clientY,'touch')},{passive:true});
  deck.addEventListener('touchmove',e=>{if(gesture?.kind!=='touch')return;const t=[...e.touches].find(t=>t.identifier===gesture.id);if(t&&move(t.clientX,t.clientY)&&e.cancelable)e.preventDefault()},{passive:false});
  deck.addEventListener('touchend',e=>{if(gesture?.kind!=='touch')return;const t=[...e.changedTouches].find(t=>t.identifier===gesture.id);if(!t)return;const horizontal=gesture.axis==='x'||Math.abs(t.clientX-gesture.x)>Math.max(30,Math.abs(t.clientY-gesture.y));if(horizontal&&e.cancelable)e.preventDefault();finish(t.clientX,t.clientY)},{passive:false});
  deck.addEventListener('touchcancel',()=>{if(gesture?.kind==='touch')finish(gesture.lastX,gesture.lastY,true)},{passive:true});
  // Preserve desktop-browser drag testing and pen use at phone layout sizes.
- deck.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||!e.isPrimary||e.button!==0||e.target.closest('iframe,.inline-player'))return;begin(e.pointerId,e.clientX,e.clientY,'pointer')},{passive:true});
+ deck.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||!e.isPrimary||e.button!==0||e.target.closest('iframe,.inline-player,.close-inline'))return;begin(e.pointerId,e.clientX,e.clientY,'pointer')},{passive:true});
  deck.addEventListener('pointermove',e=>{if(gesture?.kind!=='pointer'||gesture.id!==e.pointerId)return;if(move(e.clientX,e.clientY)){try{deck.setPointerCapture(e.pointerId)}catch{}}},{passive:true});
  function pointerEnd(e,cancelled=false){if(gesture?.kind==='pointer'&&gesture.id===e.pointerId)finish(e.clientX,e.clientY,cancelled)}
  deck.addEventListener('pointerup',e=>pointerEnd(e));deck.addEventListener('pointercancel',e=>pointerEnd(e,true));deck.addEventListener('lostpointercapture',e=>pointerEnd(e,true));
@@ -717,7 +723,7 @@ setInterval(()=>{
 let gridSwipe=null,gridSwipeClickUntil=0,gridTouch=null;
 document.addEventListener('dragstart',e=>{if(innerWidth<801&&e.target.closest('.mobile-film-deck,.grid-stage .film-card'))e.preventDefault()},true);
 document.addEventListener('pointerdown',e=>{
- if(innerWidth>=801||viewMode!=='grid'||e.pointerType==='touch'||!e.isPrimary||e.button!==0||e.target.closest('.inline-player,iframe'))return;
+ if(innerWidth>=801||viewMode!=='grid'||e.pointerType==='touch'||!e.isPrimary||e.button!==0||e.target.closest('.inline-player,iframe,.close-inline'))return;
  const card=e.target.closest('.grid-stage .film-card');if(card)gridSwipe={id:e.pointerId,x:e.clientX,y:e.clientY,stage:card.closest('.grid-stage'),axis:null};
 },{passive:true});
 document.addEventListener('pointermove',e=>{if(!gridSwipe||gridSwipe.id!==e.pointerId)return;const dx=e.clientX-gridSwipe.x,dy=e.clientY-gridSwipe.y;if(!gridSwipe.axis&&Math.max(Math.abs(dx),Math.abs(dy))>8)gridSwipe.axis=Math.abs(dx)>Math.abs(dy)?'x':'y'},{passive:true});
@@ -730,7 +736,7 @@ document.addEventListener('pointerup',e=>{
  const target=dx<0?g.stage.nextElementSibling:g.stage.previousElementSibling;
  if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
 },{passive:true});
-document.addEventListener('touchstart',e=>{if(innerWidth>=801||viewMode!=='grid'||e.touches.length!==1||e.target.closest('.inline-player,iframe'))return;const card=e.target.closest('.grid-stage .film-card');if(!card)return;const t=e.changedTouches[0];gridTouch={id:t.identifier,x:t.clientX,y:t.clientY,stage:card.closest('.grid-stage'),axis:null}},{passive:true});
+document.addEventListener('touchstart',e=>{if(innerWidth>=801||viewMode!=='grid'||e.touches.length!==1||e.target.closest('.inline-player,iframe,.close-inline'))return;const card=e.target.closest('.grid-stage .film-card');if(!card)return;const t=e.changedTouches[0];gridTouch={id:t.identifier,x:t.clientX,y:t.clientY,stage:card.closest('.grid-stage'),axis:null}},{passive:true});
 document.addEventListener('touchmove',e=>{if(!gridTouch)return;const t=[...e.touches].find(t=>t.identifier===gridTouch.id);if(!t)return;const dx=t.clientX-gridTouch.x,dy=t.clientY-gridTouch.y;if(!gridTouch.axis&&Math.max(Math.abs(dx),Math.abs(dy))>7)gridTouch.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';if(gridTouch.axis==='x'&&e.cancelable)e.preventDefault()},{passive:false});
 document.addEventListener('touchend',e=>{if(!gridTouch)return;const g=gridTouch,t=[...e.changedTouches].find(t=>t.identifier===g.id);if(!t)return;gridTouch=null;const dx=t.clientX-g.x,dy=t.clientY-g.y;if(Math.abs(dx)<30||(g.axis!=='x'&&Math.abs(dx)<=Math.abs(dy)))return;if(e.cancelable)e.preventDefault();gridSwipeClickUntil=Date.now()+650;const target=dx<0?g.stage.nextElementSibling:g.stage.previousElementSibling;if(target)target.scrollIntoView({behavior:'smooth',block:'start'})},{passive:false});
 document.addEventListener('touchcancel',()=>{gridTouch=null},{passive:true});
@@ -782,7 +788,7 @@ function enableDesktopReelDrag(viewport,track){
  }
  viewport.addEventListener('dragstart',e=>e.preventDefault());
  viewport.addEventListener('pointerdown',e=>{
-  if(e.button!==0||!e.isPrimary||e.target.closest('iframe,.inline-player'))return;
+  if(e.button!==0||!e.isPrimary||e.target.closest('iframe,.inline-player,.close-inline'))return;
   drag={id:e.pointerId,x:e.clientX,lastX:e.clientX,started:false};
  });
  viewport.addEventListener('pointermove',e=>{
@@ -884,11 +890,14 @@ $('pauseMotion').addEventListener('click',()=>{motionPaused=!motionPaused;docume
 function filters(){const bar=$('filterBar');CATEGORIES.forEach(cat=>{let b=document.createElement('button');b.type='button';b.className='filter';b.textContent=cat;b.setAttribute('aria-pressed',cat===activeCategory?'true':'false');let count=document.createElement('span');count.className='filter-count';count.textContent=cat==='All'?VIDEOS.length:VIDEOS.filter(v=>v.category===cat).length;b.appendChild(count);b.addEventListener('click',()=>{activeCategory=cat;bar.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',el===b?'true':'false'));displayGallery()});bar.appendChild(b)})}
 function closeInline(restoreFocus=true){
  if(!inlineActive)return;
- const {player,poster,ytPlayer,stopTimer}=inlineActive;
+ const {player,poster,ytPlayer,stopTimer,close,dock,eyebrow,meta}=inlineActive;
  clearTimeout(stopTimer);
  const viewport=player.closest('.marquee-viewport.desktop-swipe');
  inlineActive=null;
  if(ytPlayer){try{ytPlayer.destroy()}catch{}}
+ close?.remove();
+ if(dock){if(eyebrow)dock.replaceWith(eyebrow);else dock.remove()}
+ meta?.classList.remove("inline-controls-open");
  player.replaceWith(poster);
  document.body.classList.remove('playing-inline');
  if(viewport){viewport.classList.remove('desktop-video-open');releaseDesktopMotion(viewport)}
@@ -919,11 +928,26 @@ function playInline(v,poster){
  i.src='https://www.youtube.com/embed/'+v.id+'?autoplay=1&rel=0&playsinline=1'+(desktopCarousel?'&enablejsapi=1':'')+(v.muted?'&mute=1':'')+(location.protocol.startsWith('http')?'&origin='+encodeURIComponent(location.origin):'');
  i.referrerPolicy='strict-origin-when-cross-origin';
  i.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';i.allowFullscreen=true;
- const close=document.createElement('button');close.type='button';close.className='close-inline';close.textContent=desktopCarousel?'Close video · Resume gallery':'Close video';close.setAttribute('aria-label','Close video and resume gallery');
+ const close=document.createElement('button');close.type='button';close.className='close-inline';close.textContent='× Close video';close.setAttribute('aria-label','Close video and resume gallery');
  close.addEventListener('click',()=>closeInline());
- player.append(i,close);
+ player.append(i);
  poster.replaceWith(player);
- inlineActive={player,poster};
+ // Keep the entire video iframe at its original dimensions. The site's close
+ // button sits below it, beside the existing category or showreel caption.
+ const card=player.closest('.film-card');
+ const eyebrow=card?.querySelector('.card-copy>.eyebrow')||null;
+ const meta=player.closest('.hero-film')?.querySelector('.film-meta')||null;
+ let dock=null;
+ if(eyebrow){
+  dock=document.createElement('div');dock.className='inline-controlbar';
+  eyebrow.replaceWith(dock);dock.append(eyebrow,close);
+ }else if(meta){
+  meta.classList.add('inline-controls-open');meta.append(close);
+ }else{
+  dock=document.createElement('div');dock.className='inline-controlbar';
+  dock.append(close);player.after(dock);
+ }
+ inlineActive={player,poster,close,dock,eyebrow,meta};
  if(desktopViewport)desktopViewport.classList.add('desktop-video-open');
  if(desktopCarousel){
   const record=inlineActive;
