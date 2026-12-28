@@ -1,14 +1,6 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3HTY0PVB12"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-3HTY0PVB12');
-</script>
 <meta charset="utf-8">
 <meta name="vfs-build" content="desktop-auto-resume-23"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#060D1A">
@@ -859,17 +851,76 @@ fetch(SHEET_CSV,{cache:'no-store'}).then(res=>{if(!res.ok)throw new Error('Sheet
 </script>
 <script>
 (()=>{
-function track(ev,params){try{if(typeof gtag==='function')gtag('event',ev,params||{});}catch{}}
+const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSdgdnT2uvo2HKXcbT87u33631pw11Maf4rP1xAJqo_RIVdtQw/formResponse';
+const E={action:'entry.1671246750',detail:'entry.443943539',device:'entry.987456203',source:'entry.610878589',tz:'entry.1916099113'};
+const getDevice=()=>{
+  const ua=navigator.userAgent||'';
+  let d='Desktop';
+  if(/iPhone/i.test(ua))d='iPhone';
+  else if(/iPad/i.test(ua))d='iPad';
+  else if(/Android/i.test(ua))d=/Mobile/i.test(ua)?'Android Mobile':'Android Tablet';
+  else if(/Macintosh|Mac OS/i.test(ua))d='Mac Desktop';
+  else if(/Windows/i.test(ua))d='Windows Desktop';
+  return d+' ('+window.innerWidth+'px)';
+};
+const getSource=()=>{
+  try{
+    const qs=new URLSearchParams(location.search);
+    const utm=qs.get('utm_source')||qs.get('ref')||qs.get('src');
+    if(utm)return utm;
+    if(document.referrer){
+      const h=new URL(document.referrer).hostname.replace(/^www\./,'');
+      if(h&&h!==location.hostname)return h;
+    }
+  }catch(e){}
+  return 'Direct / PDF Link';
+};
+const getTz=()=>{
+  let tz='Unknown';
+  try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'Unknown';}catch(e){}
+  const lang=navigator.language||'';
+  return lang?tz+' ('+lang+')':tz;
+};
+const DEV=getDevice(),SRC=getSource(),TZ=getTz();
+const send=(action,detail)=>{
+  try{
+    const p=new URLSearchParams();
+    p.append(E.action,String(action||'Visit').slice(0,120));
+    p.append(E.detail,String(detail||'-').slice(0,200));
+    p.append(E.device,DEV);
+    p.append(E.source,SRC);
+    p.append(E.tz,TZ);
+    fetch(FORM_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()}).catch(()=>{});
+  }catch(e){}
+};
+send('Page Visit',location.hash?'Portfolio ('+location.hash+')':'Portfolio Opened');
+const getSelectedSvc=()=>{
+  const s=document.getElementById('packageSelect');
+  if(s&&s.value&&s.selectedIndex>0)return s.options[s.selectedIndex].text.trim().slice(0,120);
+  return '';
+};
 document.addEventListener('click',e=>{
- const t=e.target.closest('button,a');if(!t)return;
- const id=t.id||'',href=t.getAttribute('href')||'';
- if(id==='heroShowreelBtn'||id==='heroCardPlayBtn')track('play_showreel',{source:id});
- else if(t.matches('[data-watch]')){const idx=+t.dataset.watch,v=typeof VIDEOS!=='undefined'&&VIDEOS[idx];track('video_click',{video_title:v?v.title:'unknown',video_category:v?v.category:''});}
- else if(id==='vwa'||href.includes('wa.me'))track('click_whatsapp',{location:id||'page'});
- else if(id==='vgmail'||href.includes('mail.google.com'))track('click_gmail',{location:id||'page'});
- else if(id==='vemail'||href.startsWith('mailto:'))track('click_email',{location:id||'page'});
- else if(t.matches('[data-shop]'))track('open_services',{label:(t.textContent||'').trim().slice(0,40)});
- else if(id==='shareSite')track('share_portfolio');
+  const t=e.target.closest('button,a');if(!t)return;
+  const id=t.id||'',href=t.getAttribute('href')||'';
+  if(id==='heroShowreelBtn'||id==='heroCardPlayBtn')send('Showreel Play',id);
+  else if(t.matches('[data-watch]')){
+    const idx=+t.dataset.watch,v=typeof VIDEOS!=='undefined'&&VIDEOS[idx];
+    send('Video Play',v?(v.title+' ['+v.category+']'):('Video #'+idx));
+  }
+  else if(id==='vwa'||href.includes('wa.me')){
+    const svc=id==='vwa'?getSelectedSvc():'';
+    send('WhatsApp Click',svc?('Service: '+svc):'Direct WhatsApp');
+  }
+  else if(id==='vgmail'||href.includes('mail.google.com')){
+    const svc=id==='vgmail'?getSelectedSvc():'';
+    send('Gmail Click',svc?('Service: '+svc):'Direct Gmail');
+  }
+  else if(id==='vemail'||href.startsWith('mailto:')){
+    const svc=id==='vemail'?getSelectedSvc():'';
+    send('Email App Click',svc?('Service: '+svc):'Direct Email');
+  }
+  else if(t.matches('[data-shop]'))send('Services Opened',(t.textContent||'').trim().slice(0,60));
+  else if(id==='shareSite')send('Share Portfolio','Share Button');
 },{passive:true});
 })();
 </script>
