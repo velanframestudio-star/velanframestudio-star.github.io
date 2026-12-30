@@ -32,7 +32,7 @@
 #vfsFestOrb .vfs-core{text-align:center;position:relative;z-index:2;padding:6px;max-width:102px}
 #vfsFestOrb .vfs-icon{font-size:16px;line-height:1;margin-bottom:2px;filter:drop-shadow(0 0 6px rgba(255,240,170,.75))}
 #vfsFestOrb .vfs-tag{font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:#F8E3A1;font-weight:800;margin-bottom:2px;white-space:nowrap}
-#vfsFestOrb .vfs-yr{font-size:25px;font-weight:900;line-height:1;letter-spacing:.03em;background:var(--vfs-orb-text,linear-gradient(120deg,#FFF6D6,#D4AF37,#F472B6,#38BDF8,#FFF6D6));background-size:260% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vfsGoldShift 4s ease infinite}
+#vfsFestOrb .vfs-yr{font-size:25px;font-weight:900;line-height:1;letter-spacing:.03em;background:var(--vfs-orb-text,linear-gradient(120deg,#F4DC8B,#E4C15A,#C59B27,#F4DC8B));background-size:260% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vfsGoldShift 4s ease infinite}
 #vfsFestOrb .vfs-mini{margin-top:4px;font-size:8.5px;font-weight:700;color:#FFF6D6;font-variant-numeric:tabular-nums;letter-spacing:.04em}
 #vfsFestOrb .vfs-mini b{display:inline-block}
 #vfsFestOrb .vfs-mini b.tick{animation:vfsFlipPop .28s ease}
@@ -70,17 +70,19 @@
   #vfsOfferBanner{order:3;flex:1 1 100%;margin-top:6px;justify-content:stretch}
 }
 @media(max-width:760px){
+  .hero::before{display:none!important;background-image:none!important}
+  #top.hero,.hero{background:radial-gradient(ellipse at 85% 30%,rgba(197,155,39,.14),transparent 44%),radial-gradient(ellipse at 20% 72%,#112440 0,transparent 48%),linear-gradient(160deg,#060D1A,#0B172A)!important}
   #vfsFestOrb{top:74px;right:10px;transform:scale(.62);transform-origin:top right}
   #services{padding:8px 0!important}
   #services .section-head{margin-bottom:6px!important;gap:5px!important}
   #services .section-head h2{font-size:clamp(22px,6.2vw,28px)!important;margin:0!important}
   #vfsOfferBanner{margin-top:2px!important}
-  .vfs-ribbon{width:100%;height:30px!important;min-height:30px!important;border-radius:999px!important;flex-wrap:nowrap!important;padding:2px 3px 2px 8px!important;gap:5px!important}
+  .vfs-ribbon{width:100%;box-sizing:border-box!important;height:34px!important;min-height:34px!important;border-radius:999px!important;flex-wrap:nowrap!important;padding:3px 4px 3px 11px!important;gap:6px!important;background:#0B172A!important}
   .vfs-ribbon-l{flex-wrap:nowrap!important;white-space:nowrap!important;gap:4px!important;overflow:hidden}
-  .vfs-ribbon-tag{font-size:9px!important;max-width:112px}
+  .vfs-ribbon-tag{font-size:9.5px!important;max-width:104px}
   .vfs-sub,.vfs-sp.d2,.vfs-dot{display:none!important}
-  .vfs-pct{font-size:8.5px!important;padding:2px 6px!important}
-  .vfs-ribbon .btn.primary{height:24px!important;padding:0 8px!important;font-size:9px!important}
+  .vfs-pct{font-size:9px!important;padding:2px 7px!important}
+  .vfs-ribbon .btn.primary{height:26px!important;padding:0 10px!important;font-size:9.5px!important;margin:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
   #services .suite{gap:8px!important}
   #services .suite .entry{min-height:0!important;aspect-ratio:1 / 1.06!important}
   #services .suite .entry .cap{padding:8px 9px!important}
@@ -91,22 +93,23 @@
   .vfs-card-offer{font-size:8px;padding:2px 6px;top:6px;right:6px}
 }
 
-/* Offer Drawer Modal (ZERO public prices!) */
-#vfsOfferModal{position:fixed;inset:0;z-index:99999;background:rgba(4,9,18,.90);display:none;align-items:center;justify-content:center;padding:12px;overscroll-behavior:contain}
-#vfsOfferModal.open{display:flex}
-.vfs-m-box{position:relative;width:100%;max-width:860px;max-height:86dvh;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y;border-radius:20px;padding:20px 16px;background:radial-gradient(ellipse at 90% 10%,rgba(197,155,39,.22),rgba(11,23,42,.99) 55%);border:1px solid rgba(212,175,55,.45);box-shadow:0 30px 80px rgba(0,0,0,.65);color:#F5F1E8}
-html.vfs-modal-lock{scroll-snap-type:none!important;overflow:hidden!important;overscroll-behavior:none!important}
-body.vfs-modal-lock{scroll-snap-type:none!important;overflow:hidden!important;overscroll-behavior:none!important}
-.vfs-m-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#F5F1E8;font-size:18px;cursor:pointer;line-height:1}
-.vfs-m-title{font-size:clamp(22px,3vw,28px);font-weight:800;margin:6px 0;background:linear-gradient(90deg,#FFF6D6,#D4AF37,#F472B6,#FBBF24,#FFF6D6);background-size:240% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vfsGoldShift 6s ease infinite}
+/* Offer Drawer Native <dialog> (Exact VFS Navy & Gold — zero transparency bleed, zero stuck scroll!) */
+dialog#vfsOfferModal{margin:auto;padding:0;border:0;background:transparent;max-width:min(860px,calc(100vw - 20px));width:100%;max-height:88dvh;overflow:visible;color:var(--ink,#F4F6FA)}
+dialog#vfsOfferModal::backdrop{background:rgba(6,13,26,.90)}
+dialog#vfsOfferModal:not([open]){display:none}
+.vfs-m-box{position:relative;width:100%;max-height:86dvh;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;border-radius:18px;padding:22px 18px;background:#0B172A;border:1px solid rgba(228,193,90,.35);box-shadow:0 24px 60px rgba(0,0,0,.72);color:#F4F6FA}
+.vfs-m-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(228,193,90,.4);background:#0E1D34;color:#F4DC8B;font-size:20px;cursor:pointer;line-height:1;display:grid;place-items:center;z-index:2}
+#vfsMEye{padding-right:48px}
+.vfs-m-title{font-family:Cinzel,Georgia,serif;font-size:clamp(20px,3vw,28px);font-weight:600;margin:6px 0;color:#F4DC8B}
 .vfs-o-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin:16px 0 12px}
-.vfs-o-card{background:rgba(255,255,255,.045);border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
-.vfs-o-card.best{border-color:#F8E3A1;background:rgba(197,155,39,.12)}
-.vfs-o-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0B172A;background:linear-gradient(135deg,#F8E3A1,#D4AF37);padding:3px 9px;border-radius:999px;margin-bottom:6px}
-.vfs-o-card h4{margin:0 0 4px;font-size:14px;color:#F5F1E8}
-.vfs-o-card p{margin:0;font-size:11.5px;color:rgba(226,232,240,.75);line-height:1.45}
-.vfs-o-cta{font-size:11px;font-weight:700;color:#F8E3A1;text-decoration:none;letter-spacing:.06em}
-.vfs-m-note{margin:0;font-size:10.5px;color:rgba(203,213,225,.65);line-height:1.4}
+.vfs-o-card{background:#0E1D34;border:1px solid rgba(228,193,90,.24);border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.vfs-o-card.best{border-color:#E4C15A;background:#112440}
+.vfs-o-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#060D1A;background:linear-gradient(135deg,#F4DC8B,#C59B27);padding:3px 9px;border-radius:999px;margin-bottom:6px}
+.vfs-o-card h4{margin:0 0 4px;font-size:14px;color:#F4F6FA}
+.vfs-o-card p{margin:0;font-size:12px;color:#B5C0D1;line-height:1.45}
+.vfs-o-cta{font-size:11px;font-weight:700;color:#E4C15A;text-decoration:none;letter-spacing:.06em}
+.vfs-m-note{margin:0;font-size:11px;color:#B5C0D1;opacity:.82;line-height:1.4}
+html.vfs-modal-lock,body.vfs-modal-lock{overflow:hidden!important;scroll-snap-type:none!important}
 </style>
 </head>
 <body><div id="vfOpening" role="dialog" aria-label="VelanFrame Studio introduction"><canvas aria-hidden="true"></canvas><img alt="" src="assets/intro-logo.webp"><button id="vfSkip">Skip intro ×</button><button id="vfSound" hidden>▷ Play with sound</button><audio preload="auto" src="assets/intro-audio.mp3"></audio></div><noscript><style>#vfOpening{display:none}</style></noscript><script>setTimeout(()=>{if(!window.vfBooted)document.getElementById('vfOpening').hidden=true},6500)</script><header><div class="wrap"><a href="#top" class="brand" aria-label="VelanFrame Studio home"><img src="assets/brand-logo.webp" class="brand-logo" alt="VelanFrame Studio Logo"><span class="brand-words">VELANFRAME<small>Studio</small></span></a><div id="tools">
@@ -1024,7 +1027,7 @@ document.addEventListener('click',e=>{
 </script>
 <script id="vfs-headless-cms">
 (()=>{
-/* VFS PORTFOLIO CONTROLLER v7.6 — 100% HEADLESS SHEET-DRIVEN ENGINE */
+/* VFS PORTFOLIO CONTROLLER v7.8 — 100% HEADLESS SHEET-DRIVEN ENGINE */
 const SHEET_ID='10o3N3fQNFg5nNfGwbxe2cB0_2jSq0ljb5PIMx68QWyI';
 const csvUrl=tab=>`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tab)}`;
 function parseCSV(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i],nx=t[i+1];if(q){if(ch==='"'&&nx==='"'){c+='"';i++;}else if(ch==='"')q=false;else c+=ch;}else{if(ch==='"')q=true;else if(ch===','){r.push(c);c='';}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&nx==='\n')i++;r.push(c);if(r.some(x=>x.trim()))rows.push(r);r=[];c='';}else c+=ch;}}if(c||r.length){r.push(c);if(r.some(x=>x.trim()))rows.push(r);}return rows;}
@@ -1057,7 +1060,7 @@ const inWindow=(s,e,now=Date.now())=>now>=parseStart(s)&&now<=parseEnd(e);
 
 /* 1. 13-PRESET FESTIVAL ANIMATION ENGINE (Strictly inside #top Hero — ZERO overlap on Services/Card 04/Search!) */
 const FEST_PRESETS={
-  NEW_YEAR:{icon:'🎆',mode:'fireworks',cols:['#FFF6D6','#D4AF37','#F472B6','#38BDF8','#FBBF24','#C084FC'],ring:'conic-gradient(from 0deg,#F8E3A1,#F472B6,#38BDF8,#A78BFA,#D4AF37,#F8E3A1)',tint:'rgba(197,155,39,.14)',glow:'rgba(212,175,55,.28)'},
+  NEW_YEAR:{icon:'🎆',mode:'fireworks',cols:['#F4DC8B','#E4C15A','#C59B27','#F4F6FA'],ring:'conic-gradient(from 0deg,#F4DC8B,#C59B27,#E4C15A,#0B172A,#F4DC8B)',tint:'rgba(197,155,39,.14)',glow:'rgba(228,193,90,.24)'},
   PONGAL:{icon:'🌾',mode:'rise_warm',cols:['#FDE047','#F59E0B','#22C55E','#FFF7ED','#FB923C'],ring:'conic-gradient(from 0deg,#FDE047,#22C55E,#F59E0B,#FFF7ED,#FDE047)',tint:'rgba(245,158,11,.18)',glow:'rgba(250,204,21,.34)'},
   TAMIL_NEW_YEAR:{icon:'🌺',mode:'drift',cols:['#FDE047','#FB923C','#F43F5E','#22C55E','#FFFBEB'],ring:'conic-gradient(from 0deg,#FDE047,#FB923C,#F43F5E,#22C55E,#FDE047)',tint:'rgba(251,146,60,.16)',glow:'rgba(253,224,71,.3)'},
   DIWALI:{icon:'🪔',mode:'fireworks',cols:['#FFF6D6','#F59E0B','#EC4899','#A855F7','#FDE047'],ring:'conic-gradient(from 0deg,#FDE047,#EC4899,#A855F7,#F59E0B,#FDE047)',tint:'rgba(245,158,11,.18)',glow:'rgba(236,72,153,.3)'},
@@ -1170,44 +1173,26 @@ function startFestival(f){
 
 /* 2. HEADLESS BANNER RIBBON & OFFER DRAWER (ZERO hardcoded 40%!) */
 let bannerMeta={badge:'',pct:'',market:'',subtitle:'',cta:'View Offers',expires:''};
-let _vfsLockY=0,_vfsLocked=false;
 function setOfferModalOpen(open){
   const m=buildModal();
-  if(open&&!_vfsLocked){
-    _vfsLockY=window.scrollY||window.pageYOffset||0;
-    _vfsLocked=true;
+  if(open){
+    if(typeof m.showModal==='function'){if(!m.open)m.showModal();}
+    else m.setAttribute('open','');
     document.documentElement.classList.add('vfs-modal-lock');
     document.body.classList.add('vfs-modal-lock');
-    document.body.style.position='fixed';
-    document.body.style.top=`-${_vfsLockY}px`;
-    document.body.style.left='0';
-    document.body.style.right='0';
-    document.body.style.width='100%';
-    m.classList.add('open');
-  }else if(!open&&_vfsLocked){
-    _vfsLocked=false;
-    m.classList.remove('open');
+  }else{
+    if(typeof m.close==='function'){if(m.open)m.close();}
+    else m.removeAttribute('open');
     document.documentElement.classList.remove('vfs-modal-lock');
     document.body.classList.remove('vfs-modal-lock');
-    document.body.style.position='';
-    document.body.style.top='';
-    document.body.style.left='';
-    document.body.style.right='';
-    document.body.style.width='';
-    window.scrollTo({top:_vfsLockY,left:0,behavior:'instant'});
   }
 }
 function buildModal(){
   let m=document.getElementById('vfsOfferModal');if(m)return m;
-  m=document.createElement('div');m.id='vfsOfferModal';
-  m.innerHTML=`<div class="vfs-m-box"><button class="vfs-m-close" type="button" aria-label="Close">×</button><div class="eyebrow" id="vfsMEye" style="margin-bottom:4px">Seasonal Benefits</div><h3 class="vfs-m-title" id="vfsMTitle">Festive Packages</h3><p id="vfsMSub" style="margin:0;font-size:12.5px;color:rgba(226,232,240,.78)">Zero public pricing shown. Click any offer to enquire.</p><div class="vfs-o-grid" id="vfsOfferGrid"></div><p class="vfs-m-note">*Savings compared with equivalent items ordered individually under selected packages. Subject to confirmed scope and advance booking.</p></div>`;
-  const box=m.querySelector('.vfs-m-box');
-  m.addEventListener('touchmove',e=>{if(!box.contains(e.target))e.preventDefault();},{passive:false});
-  m.addEventListener('wheel',e=>{if(!box.contains(e.target))e.preventDefault();},{passive:false});
-  box.addEventListener('wheel',e=>{e.stopPropagation();},{passive:true});
-  box.addEventListener('touchmove',e=>{e.stopPropagation();},{passive:true});
+  m=document.createElement('dialog');m.id='vfsOfferModal';
+  m.innerHTML=`<div class="vfs-m-box"><button class="vfs-m-close" type="button" aria-label="Close">×</button><div class="eyebrow" id="vfsMEye" style="margin-bottom:4px">Seasonal Benefits</div><h3 class="vfs-m-title" id="vfsMTitle">Festive Packages</h3><p id="vfsMSub" style="margin:0;font-size:12.5px;color:#B5C0D1">Zero public pricing shown. Click any offer to enquire.</p><div class="vfs-o-grid" id="vfsOfferGrid"></div><p class="vfs-m-note">*Savings compared with equivalent items ordered individually under selected packages. Subject to confirmed scope and advance booking.</p></div>`;
   m.addEventListener('click',e=>{if(e.target===m||e.target.classList.contains('vfs-m-close'))setOfferModalOpen(false);});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open'))setOfferModalOpen(false);});
+  m.addEventListener('close',()=>{document.documentElement.classList.remove('vfs-modal-lock');document.body.classList.remove('vfs-modal-lock');});
   document.body.appendChild(m);return m;
 }
 function syncModalHead(){
