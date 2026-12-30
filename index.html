@@ -11,20 +11,76 @@
 
 <link rel="stylesheet" href="assets/styles.css">
 <style id="vfs-headless-cms-css">
-.vfs-offer-banner{position:relative;overflow:hidden;border:1px solid rgba(197,155,39,.48);border-radius:16px;padding:22px 24px;margin:0 0 24px;background:#0B172A center right/cover no-repeat;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;box-shadow:0 16px 40px rgba(0,0,0,.32)}
-.vfs-offer-banner::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,16,30,.92) 0%,rgba(8,16,30,.72) 55%,rgba(8,16,30,.36) 100%);pointer-events:none}
-.vfs-offer-banner>*{position:relative;z-index:1}
-.vfs-offer-badge{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#C59B27;border:1px solid rgba(197,155,39,.55);background:rgba(197,155,39,.12);padding:5px 11px;border-radius:999px;margin-bottom:8px;font-weight:700}
-.vfs-offer-title{margin:0 0 6px;font-size:clamp(19px,2.4vw,26px);line-height:1.18;color:#F5F1E8}
-.vfs-offer-sub{margin:0;color:rgba(226,232,240,.86);font-size:14px;max-width:540px}
-.vfs-offer-cta{display:inline-flex;align-items:center;gap:8px;background:#C59B27;color:#0B172A;font-weight:700;font-size:13.5px;padding:12px 20px;border-radius:10px;text-decoration:none;white-space:nowrap;transition:transform .18s ease}
-.vfs-offer-cta:hover{transform:translateY(-1px)}
-.vfs-sheet-services{margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.vfs-ss-card{border:1px solid rgba(245,241,232,.12);background:rgba(255,255,255,.03);border-radius:12px;padding:14px 16px}
-.vfs-ss-card small{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#C59B27;margin-bottom:4px}
-.vfs-ss-card strong{display:block;font-size:14px;color:#F5F1E8;margin-bottom:4px}
-.vfs-ss-card p{margin:0 0 8px;font-size:12.5px;color:rgba(226,232,240,.72);line-height:1.45}
-.vfs-ss-price{font-size:13px;font-weight:700;color:#C59B27}
+@keyframes vfsGoldShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes vfsSpinRing{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes vfsSpinRev{from{transform:rotate(360deg)}to{transform:rotate(0deg)}}
+@keyframes vfsFloatOrb{0%,100%{transform:translateY(0px) rotateY(-6deg)}50%{transform:translateY(-6px) rotateY(6deg)}}
+@keyframes vfsFlipPop{0%{transform:perspective(260px) rotateX(-75deg);opacity:.2}100%{transform:perspective(260px) rotateX(0);opacity:1}}
+@keyframes vfsGoldSweep{0%{transform:translateX(-130%) skewX(-22deg);opacity:0}18%{opacity:.95}45%{transform:translateX(270%) skewX(-22deg);opacity:0}100%{transform:translateX(270%) skewX(-22deg);opacity:0}}
+@keyframes vfsPillGlow{0%,100%{border-color:rgba(248,227,161,.38);box-shadow:0 8px 22px rgba(0,0,0,.38),0 0 8px rgba(212,175,55,.16),inset 0 1px 0 rgba(255,255,255,.1)}50%{border-color:rgba(255,244,196,.95);box-shadow:0 8px 24px rgba(0,0,0,.44),0 0 20px rgba(248,227,161,.5),inset 0 1px 0 rgba(255,255,255,.26)}}
+@keyframes vfsSparkBlink{0%,100%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 5px rgba(255,240,170,.95))}50%{opacity:.28;transform:scale(.82);filter:drop-shadow(0 0 1px rgba(212,175,55,.3))}}
+@keyframes vfsPctPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(248,227,161,.5)}50%{transform:scale(1.045);box-shadow:0 0 12px 2px rgba(248,227,161,.55)}}
+
+/* Transparent Hero Fireworks + Confetti Overlay (NO box, NO blocking!) */
+#vfsHeroFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+
+/* SCULPTURAL 3D ORBITAL CRYSTAL 2027 (ZERO rectangular box! Auto-hides after Jan 1 2027 IST) */
+#vfsNyOrb{position:fixed;top:82px;right:24px;z-index:45;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;perspective:900px;animation:vfsFloatOrb 6s ease-in-out infinite;background:transparent;border:0;padding:0}
+#vfsNyOrb .vfs-orb{position:relative;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,rgba(255,246,214,.28),rgba(197,155,39,.12) 45%,rgba(11,23,42,.82) 78%);box-shadow:0 16px 40px rgba(0,0,0,.52),0 0 30px rgba(212,175,55,.26),inset 0 2px 12px rgba(255,255,255,.3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#vfsNyOrb .vfs-r1{position:absolute;inset:-5px;border-radius:50%;padding:2.5px;background:conic-gradient(from 0deg,#F8E3A1,#F472B6,#38BDF8,#A78BFA,#D4AF37,#F8E3A1);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:vfsSpinRing 5s linear infinite}
+#vfsNyOrb .vfs-r2{position:absolute;inset:-12px;border-radius:50%;border:1px dashed rgba(248,227,161,.45);animation:vfsSpinRev 14s linear infinite}
+#vfsNyOrb .vfs-core{text-align:center;position:relative;z-index:2;padding:4px}
+#vfsNyOrb .vfs-tag{font-size:7.5px;letter-spacing:.16em;text-transform:uppercase;color:#F8E3A1;font-weight:800;margin-bottom:2px}
+#vfsNyOrb .vfs-yr{font-size:26px;font-weight:900;line-height:1;letter-spacing:.04em;background:linear-gradient(120deg,#FFF6D6,#D4AF37,#F472B6,#38BDF8,#FFF6D6);background-size:260% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vfsGoldShift 4s ease infinite}
+#vfsNyOrb .vfs-mini{margin-top:4px;font-size:9px;font-weight:700;color:#FFF6D6;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+#vfsNyOrb .vfs-mini b{display:inline-block}
+#vfsNyOrb .vfs-mini b.tick{animation:vfsFlipPop .28s ease}
+#vfsNyOrb .vfs-ny-txt{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#FFF6D6;font-weight:800;line-height:1.15;margin-bottom:2px}
+
+/* ULTRA-SLIM 38PX INLINE OFFER PILL (ZERO vertical push inside #services .section-head!) */
+#vfsOfferBanner{display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-width:0}
+#vfsOfferBanner[hidden]{display:none!important}
+.vfs-ribbon{position:relative;height:38px;max-width:100%;display:inline-flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 4px 3px 12px;border-radius:999px;background:rgba(11,23,42,.82);border:1px solid rgba(248,227,161,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overflow:hidden;animation:vfsPillGlow 2.4s ease-in-out infinite}
+.vfs-ribbon::after{content:"";position:absolute;top:-20%;left:0;width:36%;height:140%;background:linear-gradient(90deg,transparent,rgba(255,246,204,.46),rgba(212,175,55,.2),transparent);pointer-events:none;animation:vfsGoldSweep 3.2s ease-in-out infinite}
+.vfs-ribbon-l{position:relative;z-index:2;display:flex;align-items:center;gap:7px;font-size:11px;font-weight:600;color:#F5F1E8;white-space:nowrap}
+.vfs-sp{display:inline-block;color:#FFF4B8;font-size:12px;animation:vfsSparkBlink 1.3s ease-in-out infinite}
+.vfs-sp.d2{animation-delay:.65s}
+.vfs-ribbon-tag{color:#F8E3A1;font-weight:700;letter-spacing:.03em}
+.vfs-dot{color:rgba(248,227,161,.45)}
+.vfs-pct{background:linear-gradient(135deg,#FFF4B8,#D4AF37);color:#0B172A;font-weight:900;font-size:10px;letter-spacing:.03em;padding:2px 8px;border-radius:999px;white-space:nowrap;animation:vfsPctPulse 1.8s ease-in-out infinite}
+.vfs-sub{font-size:10.5px;color:rgba(226,232,240,.85);white-space:nowrap}
+.vfs-ribbon .btn.primary{position:relative;z-index:2;padding:0 12px!important;font-size:10.5px!important;height:28px!important;line-height:1!important;border-radius:999px!important;white-space:nowrap;font-weight:800!important}
+
+/* Ensure #services .section-head keeps exact single-row alignment on desktop */
+@media(min-width:1024px){
+  #services .section-head{flex-wrap:nowrap!important;gap:18px!important;align-items:center!important}
+  #services .section-head>div:first-child{flex:0 0 auto!important;max-width:none!important}
+  #services .section-head>p{flex:0 0 auto!important;margin:0!important;max-width:none!important}
+}
+@media(max-width:1023px){
+  #services .section-head{flex-wrap:wrap!important}
+  #vfsOfferBanner{order:3;flex:1 1 100%;margin-top:8px;justify-content:flex-start}
+}
+@media(max-width:760px){
+  #vfsNyOrb{top:auto;bottom:14px;right:12px;transform:scale(.76);transform-origin:bottom right}
+  .vfs-ribbon{height:auto;min-height:36px;border-radius:14px;flex-wrap:wrap;padding:6px 10px;gap:6px}
+  .vfs-ribbon-l{flex-wrap:wrap;white-space:normal}
+}
+
+/* Offer Drawer Modal (ZERO public prices!) */
+#vfsOfferModal{position:fixed;inset:0;z-index:999;background:rgba(4,9,18,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:18px}
+#vfsOfferModal.open{display:flex}
+.vfs-m-box{position:relative;width:100%;max-width:860px;max-height:88vh;overflow-y:auto;border-radius:22px;padding:26px;background:radial-gradient(ellipse at 90% 10%,rgba(197,155,39,.22),rgba(11,23,42,.98) 55%);border:1px solid rgba(212,175,55,.45);box-shadow:0 30px 80px rgba(0,0,0,.65);color:#F5F1E8}
+.vfs-m-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#F5F1E8;font-size:18px;cursor:pointer;line-height:1}
+.vfs-m-title{font-size:clamp(22px,3vw,28px);font-weight:800;margin:6px 0;background:linear-gradient(90deg,#FFF6D6,#D4AF37,#F472B6,#FBBF24,#FFF6D6);background-size:240% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vfsGoldShift 6s ease infinite}
+.vfs-o-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin:16px 0 12px}
+.vfs-o-card{background:rgba(255,255,255,.045);border:1px solid rgba(212,175,55,.28);border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.vfs-o-card.best{border-color:#F8E3A1;background:rgba(197,155,39,.12)}
+.vfs-o-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0B172A;background:linear-gradient(135deg,#F8E3A1,#D4AF37);padding:3px 9px;border-radius:999px;margin-bottom:6px}
+.vfs-o-card h4{margin:0 0 4px;font-size:14px;color:#F5F1E8}
+.vfs-o-card p{margin:0;font-size:11.5px;color:rgba(226,232,240,.75);line-height:1.45}
+.vfs-o-cta{font-size:11px;font-weight:700;color:#F8E3A1;text-decoration:none;letter-spacing:.06em}
+.vfs-m-note{margin:0;font-size:10.5px;color:rgba(203,213,225,.65);line-height:1.4}
 </style>
 </head>
 <body><div id="vfOpening" role="dialog" aria-label="VelanFrame Studio introduction"><canvas aria-hidden="true"></canvas><img alt="" src="assets/intro-logo.webp"><button id="vfSkip">Skip intro ×</button><button id="vfSound" hidden>▷ Play with sound</button><audio preload="auto" src="assets/intro-audio.mp3"></audio></div><noscript><style>#vfOpening{display:none}</style></noscript><script>setTimeout(()=>{if(!window.vfBooted)document.getElementById('vfOpening').hidden=true},6500)</script><header><div class="wrap"><a href="#top" class="brand" aria-label="VelanFrame Studio home"><img src="assets/brand-logo.webp" class="brand-logo" alt="VelanFrame Studio Logo"><span class="brand-words">VELANFRAME<small>Studio</small></span></a><div id="tools">
@@ -34,7 +90,7 @@
 <main>
 <section class="hero" id="top"><div class="wrap"><div class="hero-grid"><div class="hero-copy"><div class="eyebrow">AI-powered advertising studio <button type="button" id="introAgain">▷ Replay with sound</button></div><h1>Crafting visuals <span>that sell.</span></h1><p>Brand films, 3D product ads and social campaigns for your next launch.</p><div class="byline"><b>Prabhakaran K</b><span>·</span> Creative Director <span>·</span> Serving clients worldwide</div><div class="actions"><button class="btn primary" id="heroShowreelBtn"><span class="icon-play"></span> Play showreel</button><a href="#services" class="btn">Find your service</a></div></div><div class="hero-film"><button class="film-window" id="heroCardPlayBtn" aria-label="Play VelanFrame Studio showreel"><img src="assets/hero-showreel.webp" alt="VelanFrame Studio selected commercial work from the new widescreen showreel" width="1280" height="720"><span class="hero-play"><span class="icon-play"></span></span></button><div class="film-meta"><span>Studio reel</span><span>00:24</span><a href="https://youtu.be/c8aMgW9NceQ" target="_blank" rel="noopener noreferrer">YouTube →</a></div></div></div><div class="stats"><div class="stat"><b>20+</b><span>Curated Films</span></div><div class="stat"><b>48–72h</b><span>Typical Reel Turnaround</span></div><div class="stat"><b>1080p</b><span>Full HD delivery</span></div></div><div class="sector-line" aria-label="Studio specialties"><div class="sector-track"><div class="sector-run"><span>Fine Jewellery &amp; Diamonds</span><span>Luxury Bridal &amp; Couture</span><span>3D Consumer Tech</span><span>D2C Beauty &amp; Skincare</span><span>Architectural Real Estate</span><span>Hospitality &amp; Travel</span><span aria-hidden="true">Fine Jewellery &amp; Diamonds</span><span aria-hidden="true">Luxury Bridal &amp; Couture</span><span aria-hidden="true">3D Consumer Tech</span><span aria-hidden="true">D2C Beauty &amp; Skincare</span><span aria-hidden="true">Architectural Real Estate</span><span aria-hidden="true">Hospitality &amp; Travel</span></div><div class="sector-run" aria-hidden="true"><span>Fine Jewellery &amp; Diamonds</span><span>Luxury Bridal &amp; Couture</span><span>3D Consumer Tech</span><span>D2C Beauty &amp; Skincare</span><span>Architectural Real Estate</span><span>Hospitality &amp; Travel</span><span>Fine Jewellery &amp; Diamonds</span><span>Luxury Bridal &amp; Couture</span><span>3D Consumer Tech</span><span>D2C Beauty &amp; Skincare</span><span>Architectural Real Estate</span><span>Hospitality &amp; Travel</span></div></div></div></div></section>
 <section class="section" id="work"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">Selected Work / Film Archive</div><h2>Work that speaks<span class="gold">.</span></h2></div><p>Explore 20 commercial films across product, couture, fine jewellery, architecture and storytelling. Choose a specialty or discover the full collection.</p></div><div class="showcaseTitle"><div class="eyebrow">Selected work</div><h2>Explore the films<span class="gold">.</span></h2><p>Choose a stage to watch. Tap − to see all four again.</p></div><div class="fast"><small>FEATURED FILMS</small><button data-watch="4">3D audio</button><button data-watch="11">Heritage silk</button><button data-watch="2">Luxury villa</button></div><div class="view-controls reveal" aria-label="Portfolio display mode"><button type="button" class="btn" id="animatedView" aria-pressed="true">Animated stages</button><button type="button" class="btn" id="gridView" aria-pressed="false">Grid view</button><button type="button" class="btn" id="pauseMotion" aria-pressed="false">Pause motion</button><span class="motion-hint">Hover to pause · Tap any film to view</span></div><div class="filters reveal" id="filterBar" aria-label="Filter films"></div><p id="filterStatus" class="muted" aria-live="polite"></p><div id="portfolioGallery"></div></div></section>
-<section class="section" id="services"><div class="wrap"><div id="vfsOfferBanner" hidden></div><div class="section-head reveal"><div><div class="eyebrow">Explore the catalogue</div><h2>Studio services<span class="gold">.</span></h2></div><p><button data-shop="all" class="btn primary"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Search services</button></p></div><div class="suite"><button class="entry" data-line="0" aria-expanded="false" aria-controls="branches"><img alt="" src="assets/service-01.webp" loading="lazy" decoding="async"><span class="num">01</span><span class="cap"><strong>AI Films & Advertising</strong><span>Product films, voiceovers and editing</span><b>Explore <i>→</i></b></span></button><button class="entry" data-line="1" aria-expanded="false" aria-controls="branches"><img alt="" src="assets/service-02.webp" loading="lazy" decoding="async"><span class="num">02</span><span class="cap"><strong>Branding & Marketing</strong><span>Posters, monthly content and ad campaigns</span><b>Explore <i>→</i></b></span></button><button class="entry" data-line="2" aria-expanded="false" aria-controls="branches"><img alt="" src="assets/service-03.webp" loading="lazy" decoding="async"><span class="num">03</span><span class="cap"><strong>Real Estate & Architecture</strong><span>Property films, brochures and BOQ tools</span><b>Explore <i>→</i></b></span></button><button class="entry" data-line="3" aria-expanded="false" aria-controls="branches"><img alt="" src="assets/service-04.svg" loading="lazy" decoding="async"><span class="num">04</span><span class="cap"><strong>Web & Business Solutions</strong><span>Sites, catalogues and business documents</span><b>Explore <i>→</i></b></span></button></div><div id="branches" hidden></div><div id="vfsSheetServices" hidden></div><div class="fast"><small>QUICK PICKS</small><button data-shop="all" data-id="4">AI product reel →</button><button data-shop="all" data-id="9">Monthly starter →</button><button data-shop="all" data-id="19">Property launch kit →</button></div></div></section><section id="making" class="wrap"><div><div class="eyebrow">Studio concept &nbsp; / &nbsp; Art direction</div><h2>From portrait<br> to campaign<span class="gold">.</span></h2><p>See how we turned a fashion portrait into our studio’s invitation to explore the work.</p><div class="fast"><button id="before" aria-pressed="true">Before · Portrait</button><button id="after" aria-pressed="false">After · Pitch</button></div></div><div class="compare"><img src="assets/service-02.webp" loading="lazy" decoding="async" alt="Fashion portrait in blue satin"><img src="assets/making-after.webp" loading="lazy" decoding="async" alt="VelanFrame Studio pitch design" aria-hidden="true"></div></section><section class="section" id="process"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">Our process</div><h2>From raw product to broadcast film<span class="gold">.</span></h2></div><p>A disciplined, human-directed workflow built for high-fidelity detail preservation and fast corporate turnarounds.</p></div><div class="process-grid reveal"><article class="step"><div class="number">01</div><h3>Product &amp; Brand Brief</h3><p>Share your product photos, brand guidelines, and target platform (Meta, YouTube, or Web).</p></article><article class="step"><div class="number">02</div><h3>Storyboard &amp; Look-Dev</h3><p>We lock lighting, typography, and core product geometry before animating a single frame.</p></article><article class="step"><div class="number">03</div><h3>AI Cinema &amp; VFX</h3><p>Photorealistic motion, liquid/3D simulations, and controlled human QA before export.</p></article><article class="step"><div class="number">04</div><h3>Sound &amp; 1080p Master</h3><p>Custom SFX, color grading, and clean watermark-free 1080p Full HD exports ready for ads.</p></article></div></div></section>
+<section class="section" id="services"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">Explore the catalogue</div><h2>Studio services<span class="gold">.</span></h2></div><div id="vfsOfferBanner" hidden></div><p><button data-shop="all" class="btn primary"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Search services</button></p></div><div class="suite"><button class="entry" data-line="0" aria-expanded="false" aria-controls="branches"><img alt="" src="assets/service-01.webp" loading="lazy" decoding="async"><span class="num">01</span><span class="cap"><strong>AI Films & Advertising</strong><span>Product films, voiceovers and editing</span><b>Explore <i>→</i></b></span></button><button class="entry" data-line="1" aria-expanded="false" aria-controls="branches"><img alt="" src="assets/service-02.webp" loading="lazy" decoding="async"><span class="num">02</span><span class="cap"><strong>Branding & Marketing</strong><span>Posters, monthly content and ad campaigns</span><b>Explore <i>→</i></b></span></button><button class="entry" data-line="2" aria-expanded="false" aria-controls="branches"><img alt="" src="assets/service-03.webp" loading="lazy" decoding="async"><span class="num">03</span><span class="cap"><strong>Real Estate & Architecture</strong><span>Property films, brochures and BOQ tools</span><b>Explore <i>→</i></b></span></button><button class="entry" data-line="3" aria-expanded="false" aria-controls="branches"><img alt="" src="assets/service-04.svg" loading="lazy" decoding="async"><span class="num">04</span><span class="cap"><strong>Web & Business Solutions</strong><span>Sites, catalogues and business documents</span><b>Explore <i>→</i></b></span></button></div><div id="branches" hidden></div><div id="vfsSheetServices" hidden></div><div class="fast"><small>QUICK PICKS</small><button data-shop="all" data-id="4">AI product reel →</button><button data-shop="all" data-id="9">Monthly starter →</button><button data-shop="all" data-id="19">Property launch kit →</button></div></div></section><section id="making" class="wrap"><div><div class="eyebrow">Studio concept &nbsp; / &nbsp; Art direction</div><h2>From portrait<br> to campaign<span class="gold">.</span></h2><p>See how we turned a fashion portrait into our studio’s invitation to explore the work.</p><div class="fast"><button id="before" aria-pressed="true">Before · Portrait</button><button id="after" aria-pressed="false">After · Pitch</button></div></div><div class="compare"><img src="assets/service-02.webp" loading="lazy" decoding="async" alt="Fashion portrait in blue satin"><img src="assets/making-after.webp" loading="lazy" decoding="async" alt="VelanFrame Studio pitch design" aria-hidden="true"></div></section><section class="section" id="process"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">Our process</div><h2>From raw product to broadcast film<span class="gold">.</span></h2></div><p>A disciplined, human-directed workflow built for high-fidelity detail preservation and fast corporate turnarounds.</p></div><div class="process-grid reveal"><article class="step"><div class="number">01</div><h3>Product &amp; Brand Brief</h3><p>Share your product photos, brand guidelines, and target platform (Meta, YouTube, or Web).</p></article><article class="step"><div class="number">02</div><h3>Storyboard &amp; Look-Dev</h3><p>We lock lighting, typography, and core product geometry before animating a single frame.</p></article><article class="step"><div class="number">03</div><h3>AI Cinema &amp; VFX</h3><p>Photorealistic motion, liquid/3D simulations, and controlled human QA before export.</p></article><article class="step"><div class="number">04</div><h3>Sound &amp; 1080p Master</h3><p>Custom SFX, color grading, and clean watermark-free 1080p Full HD exports ready for ads.</p></article></div></div></section>
 <section class="section" id="faq"><div class="wrap faq-layout"><div class="reveal"><div class="eyebrow">Questions</div><h2>Frequently asked questions<span class="gold">.</span></h2><p>Scope, delivery, revisions and commercial usage.</p></div><div class="faq-list reveal" id="faqList"></div></div></section>
 <section class="section" id="contact"><div class="wrap contact-layout"><div class="contact-copy reveal"><div class="eyebrow">Direct Studio Desk</div><h2>Tell us about your project<span class="gold">.</span></h2><p>Send your product link or campaign brief directly to Prabhakaran K. We respond promptly with a tailored visual direction, scope, and timeline.</p><a class="contact-line" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=velanframestudio@gmail.com&amp;su=VelanFrame%20Studio%20%E2%80%94%20Project%20Inquiry" target="_blank" rel="noopener noreferrer"><small>Email</small>velanframestudio@gmail.com</a><a class="contact-line" href="https://wa.me/917530072499" target="_blank" rel="noopener noreferrer"><small>WhatsApp Business</small>+91 75300 72499</a><div class="socials" aria-label="Social media"><a href="https://www.instagram.com/velanframe_studio?utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.6" cy="6.5" r=".9" fill="currentColor" stroke="none"/></svg></a><a href="https://www.youtube.com/@VelanFrameStudio" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 6.5c-.23-1.12-1.07-1.98-2.18-2.21C17.5 3.8 12 3.8 12 3.8s-5.5 0-7.42.49A2.86 2.86 0 0 0 2.4 6.5 29 29 0 0 0 2 12c0 2 .13 3.8.4 5.5.23 1.12 1.07 1.98 2.18 2.21C6.5 20.2 12 20.2 12 20.2s5.5 0 7.42-.49a2.86 2.86 0 0 0 2.18-2.21c.27-1.7.4-3.5.4-5.5s-.13-3.8-.4-5.5ZM10 15.6V8.4L16.2 12 10 15.6Z"/></svg></a><a href="https://www.facebook.com/share/1Db3awuAHL/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.4 21v-8.2h2.8l.42-3.2H14.4v-2c0-.94.26-1.57 1.61-1.57h1.72V3.17A23 23 0 0 0 15.24 3c-2.47 0-4.16 1.5-4.16 4.28V9.6H8.3v3.2h2.78V21h3.32Z"/></svg></a><a href="https://www.linkedin.com/in/prabhakaran-kesavan-161604453" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.2 3.2a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2ZM3.5 9h3.4v11.5H3.5V9Zm5.7 0h3.3v1.6h.05c.46-.88 1.59-1.81 3.28-1.81 3.51 0 4.16 2.31 4.16 5.31v6.4H16.6v-5.67c0-1.35-.03-3.09-1.88-3.09-1.89 0-2.18 1.47-2.18 2.99v5.77H9.2V9Z"/></svg></a></div></div><form class="brief reveal" id="briefForm"><h3>Quick Project Brief</h3><p>Review your package and send a request for a quote. We confirm the booking separately.</p><div class="fields"><div class="field"><label for="clientName">Your Name</label><input id="clientName" placeholder="e.g. Sarah Jenkins" autocomplete="name"></div><div class="field"><label for="brandName">Brand / Company</label><input id="brandName" placeholder="e.g. Aura Botanicals" autocomplete="organization"></div><div class="field full"><label for="packageSelect">Selected Package</label><select id="packageSelect"><option value="">Choose a service</option><optgroup label="AI Films, Posters & Advertising"><option>VFS-01 · Single Ad Poster</option><option>VFS-02 · Urgent Ad Poster</option><option>VFS-03 · Starter Meta Creative Pack</option><option>VFS-04 · AI Product Reel</option><option>VFS-05 · AI Commercial Reel</option><option>VFS-06 · Brand Story or Launch Film</option><option>VFS-17 · 3D product film</option><option>VFS-46 · 3D Product &amp; Brand Film</option><option>VFS-18 · White-label ad edit</option><option>VFS-19 · Three ad variations</option><option>VFS-20 · Competitor ad research</option></optgroup><optgroup label="Monthly Retainers & Ads Management"><option>VFS-07S · Small Business Starter Pack</option><option>VFS-07 · Organic Starter</option><option>VFS-08 · Organic Pro</option><option>VFS-09 · Organic Pro+</option><option>VFS-10 · Meta Ads Management Only</option><option>VFS-11 · Monthly Growth Retainer</option><option>VFS-12 · Monthly Growth Retainer Pro</option><option>VFS-47 · Monthly Creative Retainer</option></optgroup><optgroup label="Real Estate, Architecture & BOQ"><option>VFS-14A · Interactive property brochure</option><option>VFS-14B · Property brochure + posters</option><option>VFS-14C · Full property launch kit</option><option>VFS-14D · Standalone property film</option><option>VFS-15 · Material cost sheet (BOQ)</option><option>VFS-16 · Custom BOQ and proposal</option></optgroup><optgroup label="E-Commerce, Language & Creators"><option>VFS-22 · Marketplace listing graphics</option><option>VFS-23 · Catalogue cleanup</option><option>VFS-25 · Subtitles and dubbing</option><option>VFS-26 · Podcast publishing kit</option><option>VFS-27 · Tamil language review</option><option>VFS-28 · YouTube thumbnails</option><option>VFS-29 · Google Business Profile care</option><option>VFS-30 · Instagram and WhatsApp replies</option></optgroup><optgroup label="Websites, Catalogues & Business Docs"><option>VFS-31 · QR menu and WhatsApp orders</option><option>VFS-32 · Business or hotel website</option><option>VFS-33 · Admissions website</option><option>VFS-34 · Wedding or event invitation</option><option>VFS-36 · Interactive service catalogue</option><option>VFS-35A · Quotation design</option><option>VFS-35B · Company profile</option><option>VFS-35C · Business pitch deck</option><option>VFS-37 · Guides and workbooks</option><option>VFS-38 · Ready-made templates</option><option>VFS-39 · Custom Canva design kit</option><option>VFS-42 · Team workflow guide</option><option>VFS-43 · Website testing</option><option>VFS-44 · Monthly reporting</option><option>VFS-45 · Web tools and maintenance</option></optgroup><optgroup label="Custom"><option>VFS-00 · Custom Campaign</option></optgroup></select></div><div class="field full"><label for="projectNotes">Project Goal / Product Link</label><textarea id="projectNotes" rows="4" placeholder="Tell us about your product, target audience, and desired style…"></textarea></div></div><div class="actions"><button type="button" class="btn primary" id="sendWhatsappBtn">Review for WhatsApp</button><button type="button" class="btn" id="sendEmailBtn">Review for email</button><button type="button" class="btn copy" id="copyBriefBtn">Review details</button></div></form></div><footer><div class="wrap"><a class="brand" href="#top"><img class="brand-logo footer-logo" alt="VelanFrame Studio Logo"><span class="brand-words">VELANFRAME<small>Studio</small></span></a><span>Crafting Visuals That Sell. · Directed by Prabhakaran K</span><span>© 2026 VelanFrame Studio. All rights reserved.</span></div></footer></section></main>
 <dialog id="videoModal" aria-labelledby="modalTitle"><div class="modal-head"><div><div class="eyebrow" id="modalCategory"></div><h3 id="modalTitle"></h3></div><button id="closeModalBtn" class="modal-close" aria-label="Close video">×</button></div><div class="player" id="modalPlayerWrapper"></div><div class="modal-footer"><p id="modalDesc"></p><a id="modalExternalLink" href="#" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></div></dialog><div class="toast" role="status" id="toast"></div>
@@ -946,50 +1002,121 @@ const SHEET_ID='10o3N3fQNFg5nNfGwbxe2cB0_2jSq0ljb5PIMx68QWyI';
 const csvUrl=tab=>`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tab)}`;
 function parseCSV(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i],nx=t[i+1];if(q){if(ch==='"'&&nx==='"'){c+='"';i++;}else if(ch==='"')q=false;else c+=ch;}else{if(ch==='"')q=true;else if(ch===','){r.push(c);c='';}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&nx==='\n')i++;r.push(c);if(r.some(x=>x.trim()))rows.push(r);r=[];c='';}else c+=ch;}}if(c||r.length){r.push(c);if(r.some(x=>x.trim()))rows.push(r);}return rows;}
 const esc=s=>String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-function renderBanner(b){
-  const host=document.getElementById('vfsOfferBanner');if(!host||!b)return;
-  if(b.expires&&new Date(b.expires+'T23:59:59')<new Date())return;
-  const img=b.image||'assets/banner-ny2027.webp';
-  host.innerHTML=`<div class="vfs-offer-banner" style="background-image:url('${esc(img)}')">
-    <div><span class="vfs-offer-badge">${esc(b.badge||'SPECIAL OFFER')}</span><h3 class="vfs-offer-title">${esc(b.title)}</h3><p class="vfs-offer-sub">${esc(b.subtitle)}</p></div>
-    ${b.ctaUrl?`<a class="vfs-offer-cta" href="${esc(b.ctaUrl)}" target="_blank" rel="noopener">${esc(b.ctaText||'Claim Offer')} →</a>`:''}
-  </div>`;
-  host.hidden=false;
+
+/* 1. IST-AWARE HERO FIREWORKS + TINY DECORATIVE PILL (Auto-switches Dec 31 midnight IST, auto-hides after Jan 1 2027 IST!) */
+const NY_START=new Date('2027-01-01T00:00:00+05:30').getTime();
+const NY_END=new Date('2027-01-02T00:00:00+05:30').getTime(); // Ends after Jan 1 2027 11:59 PM IST
+const nowIST=Date.now();
+if(nowIST<NY_END && !window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const hero=document.getElementById('top');
+  if(hero){
+    if(getComputedStyle(hero).position==='static')hero.style.position='relative';
+    const cv=document.createElement('canvas');cv.id='vfsHeroFx';cv.setAttribute('aria-hidden','true');
+    hero.appendChild(cv);
+    const ctx=cv.getContext('2d');
+    let w=0,h=0,parts=[],conf=[];
+    const cols=['#FFF6D6','#D4AF37','#F472B6','#38BDF8','#FBBF24','#C084FC'];
+    const resize=()=>{
+      w=cv.width=hero.offsetWidth;h=cv.height=hero.offsetHeight;
+      conf=Array.from({length:38},()=>({x:Math.random()*w,y:Math.random()*h,r:1.4+Math.random()*2.3,vx:(Math.random()-.5)*.4,vy:.3+Math.random()*.6,col:cols[Math.floor(Math.random()*cols.length)],a:.22+Math.random()*.45,rot:Math.random()*6.28}));
+    };
+    resize();window.addEventListener('resize',resize,{passive:true});
+    const burst=()=>{
+      const bx=w*(.15+.7*Math.random()),by=h*(.12+.42*Math.random()),c1=cols[Math.floor(Math.random()*cols.length)],c2=cols[Math.floor(Math.random()*cols.length)];
+      for(let i=0;i<28;i++){const a=(Math.PI*2*i)/28+Math.random()*.15,sp=.9+Math.random()*2.6;parts.push({x:bx,y:by,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,decay:.012+Math.random()*.01,r:1.1+Math.random()*2.1,col:i%2?c1:c2});}
+    };
+    burst();let tick=0;
+    const loop=()=>{
+      if(Date.now()>=NY_END){cv.remove();return;}
+      ctx.clearRect(0,0,w,h);
+      for(const k of conf){k.x+=k.vx;k.y+=k.vy;k.rot+=.02;if(k.y>h+8){k.y=-8;k.x=Math.random()*w;}if(k.x<-8)k.x=w+8;if(k.x>w+8)k.x=-8;ctx.globalAlpha=k.a;ctx.fillStyle=k.col;ctx.save();ctx.translate(k.x,k.y);ctx.rotate(k.rot);ctx.fillRect(-k.r,-k.r*.55,k.r*2,k.r*1.1);ctx.restore();}
+      for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.02;p.vx*=.986;p.life-=p.decay;if(p.life<=0){parts.splice(i,1);continue;}ctx.globalAlpha=p.life;ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);ctx.fill();}
+      ctx.globalAlpha=1;tick++;if(tick%(Date.now()>=NY_START?90:150)===0)burst();
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+  const orb=document.createElement('button');orb.id='vfsNyOrb';orb.type='button';orb.setAttribute('aria-label','New Year 2027 Countdown & Festive Offers');
+  orb.innerHTML='<div class="vfs-orb"><div class="vfs-r2"></div><div class="vfs-r1"></div><div class="vfs-core" id="vfsOrbCore"></div></div>';
+  document.body.appendChild(orb);
+  const core=document.getElementById('vfsOrbCore');let lastS=-1;
+  const updOrb=()=>{
+    const t=Date.now();
+    if(t>=NY_END){orb.remove();return;}
+    if(t>=NY_START){
+      core.innerHTML='<div class="vfs-ny-txt">Happy<br>New Year</div><div class="vfs-yr">2027</div>';
+    }else{
+      const d=Math.max(0,NY_START-t),hh=Math.floor(d/36e5),mm=Math.floor((d%36e5)/6e4),ss=Math.floor((d%6e4)/1000);
+      if(!document.getElementById('vfsOrbS')){
+        core.innerHTML=`<div class="vfs-tag">✦ COUNTDOWN</div><div class="vfs-yr">2027</div><div class="vfs-mini"><span id="vfsOrbH">${String(hh).padStart(2,'0')}</span>h:<span id="vfsOrbM">${String(mm).padStart(2,'0')}</span>m:<b id="vfsOrbS">${String(ss).padStart(2,'0')}</b>s</div>`;
+      }else{
+        document.getElementById('vfsOrbH').textContent=String(hh).padStart(2,'0');
+        document.getElementById('vfsOrbM').textContent=String(mm).padStart(2,'0');
+        if(ss!==lastS){lastS=ss;const se=document.getElementById('vfsOrbS');se.textContent=String(ss).padStart(2,'0');se.classList.remove('tick');void se.offsetWidth;se.classList.add('tick');}
+      }
+    }
+  };
+  updOrb();setInterval(updOrb,1000);
+  orb.onclick=()=>{const m=document.getElementById('vfsOfferModal');if(m)m.classList.add('open');};
 }
-function renderServices(list){
-  const host=document.getElementById('vfsSheetServices');if(!host||!list.length)return;
-  host.innerHTML='<div class="vfs-sheet-services">'+list.map(s=>{
-    const p=[s.inr,s.usd&&s.usd!=='-'?s.usd:''].filter(Boolean).join('  •  ');
-    return `<div class="vfs-ss-card"><small>${esc(s.group)}</small><strong>${esc(s.title)}</strong><p>${esc(s.summary)}</p><span class="vfs-ss-price">${esc(p)}</span></div>`;
-  }).join('')+'</div>';
-  host.hidden=false;
+
+/* 2. SLIM 44px OFFER RIBBON + ZERO-PUBLIC-PRICE OFFER DRAWER (Sheet-driven, auto-expires 15 Jan 2027 IST) */
+const DEFAULT_OFFERS=[
+  {id:'OFFER-01',badge:'SPECIAL LAUNCH PRICE',title:'Single Ad Poster',desc:'One custom promotional poster tailored for local businesses and startups.',cta:'GET SPECIAL PRICE'},
+  {id:'OFFER-02',badge:'SAVE 16.6%',title:'Starter Meta Creative Pack',desc:'3 custom ad posters, 2 headline options, ad copy and 1 revision.',cta:'CLAIM THIS OFFER'},
+  {id:'OFFER-03',badge:'UP TO 40% OFF • BEST VALUE',title:'Small Business Starter Pack',desc:'10 promotional posters (8 regular + 2 bonus) + 4 image-based promotional videos (14 total deliverables).',cta:'CLAIM FESTIVAL OFFER',best:true},
+  {id:'OFFER-04',badge:'1 BONUS POSTER',title:'AI Product Reel',desc:'15–20s AI Product Reel plus 1 matching bonus promotional poster.',cta:'UNLOCK FESTIVAL BENEFIT'},
+  {id:'OFFER-05',badge:'2 BONUS POSTERS',title:'AI Commercial Reel',desc:'30s AI Commercial Reel plus 2 matching bonus promotional posters.',cta:'CLAIM BONUS CREATIVES'},
+  {id:'OFFER-06',badge:'BONUS SHORT TEASER',title:'Brand Story / Launch Film',desc:'Brand story or launch film plus 1 short teaser cut from the approved master film.',cta:'GET FESTIVAL BENEFIT'},
+  {id:'OFFER-07',badge:'2 BONUS FESTIVAL CREATIVES',title:'Monthly Social Media Packages',desc:'Organic Starter, Pro and Pro+ — 2 bonus festival creatives on first eligible booked month.',cta:'EXPLORE MONTHLY OFFERS'}
+];
+function buildModal(){
+  let m=document.getElementById('vfsOfferModal');if(m)return m;
+  m=document.createElement('div');m.id='vfsOfferModal';
+  m.innerHTML=`<div class="vfs-m-box"><button class="vfs-m-close" type="button" aria-label="Close">×</button><div class="eyebrow" style="margin-bottom:4px">New Year &amp; Pongal 2027 · 30 Dec 2026 – 15 Jan 2027 (IST)</div><h3 class="vfs-m-title">Save up to 40%* on Festive Packages</h3><p style="margin:0;font-size:12.5px;color:rgba(226,232,240,.78)">India-only seasonal benefits — zero public pricing shown. Click any offer to enquire.</p><div class="vfs-o-grid" id="vfsOfferGrid"></div><p class="vfs-m-note">*Maximum savings compared with equivalent posters ordered individually under selected India packages. Subject to confirmed scope and advance booking.</p></div>`;
+  m.addEventListener('click',e=>{if(e.target===m||e.target.classList.contains('vfs-m-close'))m.classList.remove('open');});
+  document.body.appendChild(m);return m;
 }
-const FALLBACK_BANNER={badge:'NEW YEAR 2027 OFFER',title:'Start 2027 with Studio-Grade AI Commercials',subtitle:'Book any AI Product Reel or Brand Film before Jan 15 and get 1 bonus 4:5 Campaign Ad Poster included.',ctaText:'Claim Offer on WhatsApp',ctaUrl:'https://wa.me/917530072499?text=Hi%20VelanFrame%20Studio%2C%20I%20would%20like%20to%20claim%20the%20New%20Year%202027%20Offer.',image:'assets/banner-ny2027.webp',expires:'2027-01-15'};
-if(location.protocol==='file:'||typeof fetch!=='function'){renderBanner(FALLBACK_BANNER);return;}
+function fillOffers(list){
+  buildModal();const g=document.getElementById('vfsOfferGrid');if(!g)return;
+  g.innerHTML=list.map(o=>`<div class="vfs-o-card ${o.best?'best':''}"><div><span class="vfs-o-badge">${esc(o.badge)}</span><h4>${esc(o.title)}</h4><p>${esc(o.desc)}</p></div><a class="vfs-o-cta" href="https://wa.me/917530072499?text=${encodeURIComponent('Hi VelanFrame Studio, I would like to enquire about '+o.id+' - '+o.title)}" target="_blank" rel="noopener">${esc(o.cta||'ENQUIRE NOW')} →</a></div>`).join('');
+}
+function renderRibbon(badgeText,ctaText,expires){
+  if(expires && new Date(expires+'T23:59:59+05:30').getTime()<Date.now())return;
+  const host=document.getElementById('vfsOfferBanner');if(!host)return;
+  host.innerHTML=`<div class="vfs-ribbon"><div class="vfs-ribbon-l"><span class="vfs-sp">✦</span><span class="vfs-ribbon-tag">${esc(badgeText||'Exclusive · New Year & Pongal 2027')}</span><span class="vfs-dot">·</span><span class="vfs-pct">Save up to 40%*</span><span class="vfs-dot">·</span><span class="vfs-sub">India Only</span><span class="vfs-sp d2">✦</span></div><button type="button" class="btn primary" id="vfsOpenOffers">${esc(ctaText||'View Offers')} →</button></div>`;
+  host.hidden=false;
+  const b=document.getElementById('vfsOpenOffers');if(b)b.onclick=()=>buildModal().classList.add('open');
+}
+fillOffers(DEFAULT_OFFERS);
+if(location.protocol==='file:'||typeof fetch!=='function'){renderRibbon('Exclusive · New Year & Pongal 2027','View Offers','2027-01-15');return;}
 fetch(csvUrl('Banners'),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(txt=>{
-  if(!txt){renderBanner(FALLBACK_BANNER);return;}
-  const rows=parseCSV(txt);if(rows.length<2){renderBanner(FALLBACK_BANNER);return;}
+  if(!txt){renderRibbon('Exclusive · New Year & Pongal 2027','View Offers','2027-01-15');return;}
+  const rows=parseCSV(txt);if(rows.length<2)return;
   const h=rows[0].map(x=>x.trim().toLowerCase()),ix=k=>h.findIndex(v=>v.includes(k));
   for(let i=1;i<rows.length;i++){
     const rw=rows[i];const act=(rw[ix('active')]||'').trim().toUpperCase();
     if(act==='YES'||act==='TRUE'||act==='1'){
-      renderBanner({badge:rw[ix('badge')],title:rw[ix('title')],subtitle:rw[ix('subtitle')],ctaText:rw[ix('cta_text')],ctaUrl:rw[ix('cta_url')],image:rw[ix('image_url')],expires:(rw[ix('expires')]||'').trim()});
+      renderRibbon(rw[ix('badge')]||'NEW YEAR & PONGAL 2027',rw[ix('cta_text')]||'Explore Festive Offers',(rw[ix('expires')]||'2027-01-15').trim());
       break;
     }
   }
-}).catch(()=>renderBanner(FALLBACK_BANNER));
-fetch(csvUrl('Services'),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(txt=>{
+}).catch(()=>renderRibbon('Exclusive · New Year & Pongal 2027','View Offers','2027-01-15'));
+fetch(csvUrl('Offers'),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(txt=>{
   if(!txt)return;
   const rows=parseCSV(txt);if(rows.length<2)return;
   const h=rows[0].map(x=>x.trim().toLowerCase()),ix=k=>h.findIndex(v=>v.includes(k));
   const items=[];
   for(let i=1;i<rows.length;i++){
-    const rw=rows[i];const show=(rw[ix('show')]||'YES').trim().toUpperCase();
-    if(show!=='YES'&&show!=='TRUE'&&show!=='1')continue;
-    const title=(rw[ix('title')]||'').trim();if(!title)continue;
-    items.push({group:rw[ix('group_name')]||'Studio Service',title,inr:rw[ix('price_inr')]||'',usd:rw[ix('price_usd')]||'',summary:rw[ix('summary')]||''});
+    const rw=rows[i];const act=(rw[ix('active')]||'YES').trim().toUpperCase();
+    if(act!=='YES'&&act!=='TRUE'&&act!=='1')continue;
+    const exp=(rw[ix('expiry')]||'').trim();
+    if(exp&&new Date(exp+'T23:59:59+05:30').getTime()<Date.now())continue;
+    const id=(rw[ix('offer_id')]||'').trim();const title=(rw[ix('title')]||'').trim();if(!title)continue;
+    const hl=(rw[ix('highlight')]||'').trim();
+    items.push({id,badge:(rw[ix('badge')]||'OFFER').trim()+(hl&&/best value/i.test(hl)?' • BEST VALUE':''),title,desc:(rw[ix('benefits')]||'').trim(),cta:(rw[ix('cta_text')]||'ENQUIRE NOW').trim(),best:/best value/i.test(hl)});
   }
-  if(items.length)renderServices(items);
+  if(items.length)fillOffers(items);
 }).catch(()=>{});
 })();
 </script>
