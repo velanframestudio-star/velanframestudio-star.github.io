@@ -21,35 +21,43 @@
 @keyframes vfsSparkBlink{0%,100%{opacity:1;transform:scale(1);filter:drop-shadow(0 0 5px rgba(255,240,170,.95))}50%{opacity:.28;transform:scale(.82);filter:drop-shadow(0 0 1px rgba(212,175,55,.3))}}
 @keyframes vfsPctPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(248,227,161,.5)}50%{transform:scale(1.045);box-shadow:0 0 12px 2px rgba(248,227,161,.55)}}
 
-/* Transparent Hero Fireworks + Confetti Overlay (NO box, NO blocking!) */
+/* Transparent Hero Festival Canvas Overlay (Strictly inside #top Hero!) */
 #vfsHeroFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 
-/* SCULPTURAL 3D ORBITAL CRYSTAL 2027 (ZERO rectangular box! Auto-hides after Jan 1 2027 IST) */
-#vfsNyOrb{position:fixed;top:82px;right:24px;z-index:45;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;perspective:900px;animation:vfsFloatOrb 6s ease-in-out infinite;background:transparent;border:0;padding:0}
-#vfsNyOrb .vfs-orb{position:relative;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,rgba(255,246,214,.28),rgba(197,155,39,.12) 45%,rgba(11,23,42,.82) 78%);box-shadow:0 16px 40px rgba(0,0,0,.52),0 0 30px rgba(212,175,55,.26),inset 0 2px 12px rgba(255,255,255,.3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-#vfsNyOrb .vfs-r1{position:absolute;inset:-5px;border-radius:50%;padding:2.5px;background:conic-gradient(from 0deg,#F8E3A1,#F472B6,#38BDF8,#A78BFA,#D4AF37,#F8E3A1);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:vfsSpinRing 5s linear infinite}
-#vfsNyOrb .vfs-r2{position:absolute;inset:-12px;border-radius:50%;border:1px dashed rgba(248,227,161,.45);animation:vfsSpinRev 14s linear infinite}
-#vfsNyOrb .vfs-core{text-align:center;position:relative;z-index:2;padding:4px}
-#vfsNyOrb .vfs-tag{font-size:7.5px;letter-spacing:.16em;text-transform:uppercase;color:#F8E3A1;font-weight:800;margin-bottom:2px}
-#vfsNyOrb .vfs-yr{font-size:26px;font-weight:900;line-height:1;letter-spacing:.04em;background:linear-gradient(120deg,#FFF6D6,#D4AF37,#F472B6,#38BDF8,#FFF6D6);background-size:260% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vfsGoldShift 4s ease infinite}
-#vfsNyOrb .vfs-mini{margin-top:4px;font-size:9px;font-weight:700;color:#FFF6D6;font-variant-numeric:tabular-nums;letter-spacing:.04em}
-#vfsNyOrb .vfs-mini b{display:inline-block}
-#vfsNyOrb .vfs-mini b.tick{animation:vfsFlipPop .28s ease}
-#vfsNyOrb .vfs-ny-txt{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#FFF6D6;font-weight:800;line-height:1.15;margin-bottom:2px}
+/* SCULPTURAL 3D FESTIVAL ORB — STRICTLY INSIDE #top HERO (ZERO overlap on Services/Card 04/Search!) */
+#vfsFestOrb{position:absolute;top:86px;right:26px;z-index:8;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;perspective:900px;animation:vfsFloatOrb 6s ease-in-out infinite;background:transparent;border:0;padding:0}
+#vfsFestOrb .vfs-orb{position:relative;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,rgba(255,246,214,.28),var(--vfs-orb-tint,rgba(197,155,39,.14)) 45%,rgba(11,23,42,.86) 78%);box-shadow:0 16px 40px rgba(0,0,0,.52),0 0 30px var(--vfs-orb-glow,rgba(212,175,55,.28)),inset 0 2px 12px rgba(255,255,255,.3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#vfsFestOrb .vfs-r1{position:absolute;inset:-5px;border-radius:50%;padding:2.5px;background:var(--vfs-orb-ring,conic-gradient(from 0deg,#F8E3A1,#F472B6,#38BDF8,#A78BFA,#D4AF37,#F8E3A1));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:vfsSpinRing 5s linear infinite}
+#vfsFestOrb .vfs-r2{position:absolute;inset:-12px;border-radius:50%;border:1px dashed rgba(248,227,161,.45);animation:vfsSpinRev 14s linear infinite}
+#vfsFestOrb .vfs-core{text-align:center;position:relative;z-index:2;padding:6px;max-width:102px}
+#vfsFestOrb .vfs-icon{font-size:16px;line-height:1;margin-bottom:2px;filter:drop-shadow(0 0 6px rgba(255,240,170,.75))}
+#vfsFestOrb .vfs-tag{font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:#F8E3A1;font-weight:800;margin-bottom:2px;white-space:nowrap}
+#vfsFestOrb .vfs-yr{font-size:25px;font-weight:900;line-height:1;letter-spacing:.03em;background:var(--vfs-orb-text,linear-gradient(120deg,#FFF6D6,#D4AF37,#F472B6,#38BDF8,#FFF6D6));background-size:260% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vfsGoldShift 4s ease infinite}
+#vfsFestOrb .vfs-mini{margin-top:4px;font-size:8.5px;font-weight:700;color:#FFF6D6;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+#vfsFestOrb .vfs-mini b{display:inline-block}
+#vfsFestOrb .vfs-mini b.tick{animation:vfsFlipPop .28s ease}
+#vfsFestOrb .vfs-ny-txt{font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#FFF6D6;font-weight:800;line-height:1.15;margin-bottom:2px}
+#vfsFestOrb .vfs-fsub{font-size:7.5px;color:rgba(248,227,161,.88);font-weight:700;letter-spacing:.04em;margin-top:2px;line-height:1.15}
 
-/* ULTRA-SLIM 38PX INLINE OFFER PILL (ZERO vertical push inside #services .section-head!) */
+/* ULTRA-SLIM 38PX INLINE OFFER PILL (ZERO vertical push on Laptop & 34px 1-row on Mobile!) */
 #vfsOfferBanner{display:flex;align-items:center;justify-content:center;flex:1 1 auto;min-width:0}
 #vfsOfferBanner[hidden]{display:none!important}
-.vfs-ribbon{position:relative;height:38px;max-width:100%;display:inline-flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 4px 3px 12px;border-radius:999px;background:rgba(11,23,42,.82);border:1px solid rgba(248,227,161,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overflow:hidden;animation:vfsPillGlow 2.4s ease-in-out infinite}
+.vfs-ribbon{position:relative;height:38px;max-width:100%;display:inline-flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 4px 3px 12px;border-radius:999px;background:rgba(11,23,42,.84);border:1px solid rgba(248,227,161,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overflow:hidden;animation:vfsPillGlow 2.4s ease-in-out infinite}
 .vfs-ribbon::after{content:"";position:absolute;top:-20%;left:0;width:36%;height:140%;background:linear-gradient(90deg,transparent,rgba(255,246,204,.46),rgba(212,175,55,.2),transparent);pointer-events:none;animation:vfsGoldSweep 3.2s ease-in-out infinite}
-.vfs-ribbon-l{position:relative;z-index:2;display:flex;align-items:center;gap:7px;font-size:11px;font-weight:600;color:#F5F1E8;white-space:nowrap}
-.vfs-sp{display:inline-block;color:#FFF4B8;font-size:12px;animation:vfsSparkBlink 1.3s ease-in-out infinite}
+.vfs-ribbon-l{position:relative;z-index:2;display:flex;align-items:center;gap:7px;font-size:11px;font-weight:600;color:#F5F1E8;white-space:nowrap;min-width:0}
+.vfs-sp{display:inline-block;color:#FFF4B8;font-size:11px;animation:vfsSparkBlink 1.3s ease-in-out infinite;flex-shrink:0}
 .vfs-sp.d2{animation-delay:.65s}
-.vfs-ribbon-tag{color:#F8E3A1;font-weight:700;letter-spacing:.03em}
-.vfs-dot{color:rgba(248,227,161,.45)}
-.vfs-pct{background:linear-gradient(135deg,#FFF4B8,#D4AF37);color:#0B172A;font-weight:900;font-size:10px;letter-spacing:.03em;padding:2px 8px;border-radius:999px;white-space:nowrap;animation:vfsPctPulse 1.8s ease-in-out infinite}
-.vfs-sub{font-size:10.5px;color:rgba(226,232,240,.85);white-space:nowrap}
-.vfs-ribbon .btn.primary{position:relative;z-index:2;padding:0 12px!important;font-size:10.5px!important;height:28px!important;line-height:1!important;border-radius:999px!important;white-space:nowrap;font-weight:800!important}
+.vfs-ribbon-tag{color:#F8E3A1;font-weight:700;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vfs-dot{color:rgba(248,227,161,.45);flex-shrink:0}
+.vfs-pct{background:linear-gradient(135deg,#FFF4B8,#D4AF37);color:#0B172A;font-weight:900;font-size:10px;letter-spacing:.02em;padding:2px 8px;border-radius:999px;white-space:nowrap;animation:vfsPctPulse 1.8s ease-in-out infinite;flex-shrink:0}
+.vfs-sub{font-size:10.5px;color:rgba(226,232,240,.85);white-space:nowrap;flex-shrink:0}
+.vfs-ribbon .btn.primary{position:relative;z-index:2;padding:0 11px!important;font-size:10.5px!important;height:28px!important;line-height:1!important;border-radius:999px!important;white-space:nowrap;font-weight:800!important;flex-shrink:0}
+
+/* Auto-optimize Services grid when cards are added or hidden via Sheet */
+#services .suite{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))!important}
+@media(max-width:760px){#services .suite{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important}}
+/* Dynamic per-card Offer Pill synced from Sheet Services tab */
+.vfs-card-offer{position:absolute;top:10px;right:10px;z-index:4;padding:3px 8px;border-radius:999px;background:linear-gradient(135deg,#FFF4B8,#D4AF37);color:#0B172A;font-size:9.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 4px 12px rgba(0,0,0,.4);pointer-events:none}
 
 /* Ensure #services .section-head keeps exact single-row alignment on desktop */
 @media(min-width:1024px){
@@ -59,18 +67,25 @@
 }
 @media(max-width:1023px){
   #services .section-head{flex-wrap:wrap!important}
-  #vfsOfferBanner{order:3;flex:1 1 100%;margin-top:8px;justify-content:flex-start}
+  #vfsOfferBanner{order:3;flex:1 1 100%;margin-top:6px;justify-content:stretch}
 }
 @media(max-width:760px){
-  #vfsNyOrb{top:auto;bottom:14px;right:12px;transform:scale(.76);transform-origin:bottom right}
-  .vfs-ribbon{height:auto;min-height:36px;border-radius:14px;flex-wrap:wrap;padding:6px 10px;gap:6px}
-  .vfs-ribbon-l{flex-wrap:wrap;white-space:normal}
+  #vfsFestOrb{top:74px;right:10px;transform:scale(.62);transform-origin:top right}
+  #services .section-head{margin-bottom:10px!important;gap:8px!important}
+  .vfs-ribbon{width:100%;height:34px!important;min-height:34px!important;border-radius:999px!important;flex-wrap:nowrap!important;padding:2px 3px 2px 9px!important;gap:6px!important}
+  .vfs-ribbon-l{flex-wrap:nowrap!important;white-space:nowrap!important;gap:5px!important;overflow:hidden}
+  .vfs-ribbon-tag{font-size:9.5px!important;max-width:108px}
+  .vfs-sub,.vfs-sp.d2,.vfs-dot{display:none!important}
+  .vfs-pct{font-size:9px!important;padding:2px 6px!important}
+  .vfs-ribbon .btn.primary{height:26px!important;padding:0 9px!important;font-size:9.5px!important}
+  .vfs-card-offer{font-size:8px;padding:2px 6px;top:7px;right:7px}
 }
 
 /* Offer Drawer Modal (ZERO public prices!) */
-#vfsOfferModal{position:fixed;inset:0;z-index:999;background:rgba(4,9,18,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:18px}
+#vfsOfferModal{position:fixed;inset:0;z-index:9999;background:rgba(4,9,18,.88);display:none;align-items:center;justify-content:center;padding:14px;overscroll-behavior:contain;touch-action:none}
 #vfsOfferModal.open{display:flex}
-.vfs-m-box{position:relative;width:100%;max-width:860px;max-height:88vh;overflow-y:auto;border-radius:22px;padding:26px;background:radial-gradient(ellipse at 90% 10%,rgba(197,155,39,.22),rgba(11,23,42,.98) 55%);border:1px solid rgba(212,175,55,.45);box-shadow:0 30px 80px rgba(0,0,0,.65);color:#F5F1E8}
+.vfs-m-box{position:relative;width:100%;max-width:860px;max-height:86dvh;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;border-radius:22px;padding:22px;background:radial-gradient(ellipse at 90% 10%,rgba(197,155,39,.22),rgba(11,23,42,.99) 55%);border:1px solid rgba(212,175,55,.45);box-shadow:0 30px 80px rgba(0,0,0,.65);color:#F5F1E8;transform:translateZ(0);will-change:scroll-position}
+html.vfs-modal-lock,body.vfs-modal-lock{overflow:hidden!important;overscroll-behavior:none!important}
 .vfs-m-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#F5F1E8;font-size:18px;cursor:pointer;line-height:1}
 .vfs-m-title{font-size:clamp(22px,3vw,28px);font-weight:800;margin:6px 0;background:linear-gradient(90deg,#FFF6D6,#D4AF37,#F472B6,#FBBF24,#FFF6D6);background-size:240% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vfsGoldShift 6s ease infinite}
 .vfs-o-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin:16px 0 12px}
@@ -998,126 +1013,283 @@ document.addEventListener('click',e=>{
 </script>
 <script id="vfs-headless-cms">
 (()=>{
+/* VFS PORTFOLIO CONTROLLER v7.2 — 100% HEADLESS SHEET-DRIVEN ENGINE */
 const SHEET_ID='10o3N3fQNFg5nNfGwbxe2cB0_2jSq0ljb5PIMx68QWyI';
 const csvUrl=tab=>`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tab)}`;
 function parseCSV(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i],nx=t[i+1];if(q){if(ch==='"'&&nx==='"'){c+='"';i++;}else if(ch==='"')q=false;else c+=ch;}else{if(ch==='"')q=true;else if(ch===','){r.push(c);c='';}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&nx==='\n')i++;r.push(c);if(r.some(x=>x.trim()))rows.push(r);r=[];c='';}else c+=ch;}}if(c||r.length){r.push(c);if(r.some(x=>x.trim()))rows.push(r);}return rows;}
 const esc=s=>String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const isYes=v=>['YES','TRUE','1','ON','ACTIVE'].includes(String(v||'').trim().toUpperCase());
+const parseStart=d=>d?new Date(d.trim()+'T00:00:00+05:30').getTime():0;
+const parseEnd=d=>d?new Date(d.trim()+'T23:59:59+05:30').getTime():Infinity;
+const inWindow=(s,e,now=Date.now())=>(!s||now>=parseStart(s))&&(!e||now<=parseEnd(e));
 
-/* 1. IST-AWARE HERO FIREWORKS + TINY DECORATIVE PILL (Auto-switches Dec 31 midnight IST, auto-hides after Jan 1 2027 IST!) */
-const NY_START=new Date('2027-01-01T00:00:00+05:30').getTime();
-const NY_END=new Date('2027-01-02T00:00:00+05:30').getTime(); // Ends after Jan 1 2027 11:59 PM IST
-const nowIST=Date.now();
-if(nowIST<NY_END && !window.matchMedia('(prefers-reduced-motion:reduce)').matches){
-  const hero=document.getElementById('top');
-  if(hero){
-    if(getComputedStyle(hero).position==='static')hero.style.position='relative';
+/* 1. 13-PRESET FESTIVAL ANIMATION ENGINE (Strictly inside #top Hero — ZERO overlap on Services/Card 04/Search!) */
+const FEST_PRESETS={
+  NEW_YEAR:{icon:'🎆',mode:'fireworks',cols:['#FFF6D6','#D4AF37','#F472B6','#38BDF8','#FBBF24','#C084FC'],ring:'conic-gradient(from 0deg,#F8E3A1,#F472B6,#38BDF8,#A78BFA,#D4AF37,#F8E3A1)',tint:'rgba(197,155,39,.14)',glow:'rgba(212,175,55,.28)'},
+  PONGAL:{icon:'🌾',mode:'rise_warm',cols:['#FDE047','#F59E0B','#22C55E','#FFF7ED','#FB923C'],ring:'conic-gradient(from 0deg,#FDE047,#22C55E,#F59E0B,#FFF7ED,#FDE047)',tint:'rgba(245,158,11,.18)',glow:'rgba(250,204,21,.34)'},
+  TAMIL_NEW_YEAR:{icon:'🌺',mode:'drift',cols:['#FDE047','#FB923C','#F43F5E','#22C55E','#FFFBEB'],ring:'conic-gradient(from 0deg,#FDE047,#FB923C,#F43F5E,#22C55E,#FDE047)',tint:'rgba(251,146,60,.16)',glow:'rgba(253,224,71,.3)'},
+  DIWALI:{icon:'🪔',mode:'fireworks',cols:['#FFF6D6','#F59E0B','#EC4899','#A855F7','#FDE047'],ring:'conic-gradient(from 0deg,#FDE047,#EC4899,#A855F7,#F59E0B,#FDE047)',tint:'rgba(245,158,11,.18)',glow:'rgba(236,72,153,.3)'},
+  CHRISTMAS:{icon:'🎅',mode:'snow',cols:['#FFFFFF','#E0F2FE','#EF4444','#22C55E','#FDE68A'],ring:'conic-gradient(from 0deg,#EF4444,#22C55E,#FFFFFF,#FDE68A,#EF4444)',tint:'rgba(239,68,68,.16)',glow:'rgba(255,255,255,.3)'}
+};
+
+let activeFestRaf=null, activeFestTimer=null;
+function clearFestival(){
+  if(activeFestRaf)cancelAnimationFrame(activeFestRaf),activeFestRaf=null;
+  if(activeFestTimer)clearInterval(activeFestTimer),activeFestTimer=null;
+  const cv=document.getElementById('vfsHeroFx');if(cv)cv.remove();
+  const o=document.getElementById('vfsFestOrb');if(o)o.remove();
+}
+function startFestival(f){
+  clearFestival();
+  if(!f)return;
+  if(!inWindow(f.start,f.expiry))return;
+  const hero=document.getElementById('top');if(!hero)return;
+  if(getComputedStyle(hero).position==='static')hero.style.position='relative';
+  const key=String(f.preset||'NEW_YEAR').trim().toUpperCase().replace(/\s+/g,'_');
+  const p=FEST_PRESETS[key]||FEST_PRESETS.NEW_YEAR;
+  const reduced=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const endMs=f.expiry?parseEnd(f.expiry):Infinity;
+
+  if(!reduced){
     const cv=document.createElement('canvas');cv.id='vfsHeroFx';cv.setAttribute('aria-hidden','true');
     hero.appendChild(cv);
     const ctx=cv.getContext('2d');
-    let w=0,h=0,parts=[],conf=[];
-    const cols=['#FFF6D6','#D4AF37','#F472B6','#38BDF8','#FBBF24','#C084FC'];
+    let w=0,h=0,parts=[],flakes=[],tick=0;
     const resize=()=>{
       w=cv.width=hero.offsetWidth;h=cv.height=hero.offsetHeight;
-      conf=Array.from({length:38},()=>({x:Math.random()*w,y:Math.random()*h,r:1.4+Math.random()*2.3,vx:(Math.random()-.5)*.4,vy:.3+Math.random()*.6,col:cols[Math.floor(Math.random()*cols.length)],a:.22+Math.random()*.45,rot:Math.random()*6.28}));
+      const cnt=p.mode==='snow'?48:(p.mode==='twinkle'?42:34);
+      flakes=Array.from({length:cnt},()=>({
+        x:Math.random()*w,y:Math.random()*h,
+        r:p.mode==='snow'?(1.5+Math.random()*2.8):(1.2+Math.random()*2.4),
+        vx:(Math.random()-.5)*(p.mode==='snow'?.45:.35),
+        vy:p.mode==='rise_warm'?-(.35+Math.random()*.75):(p.mode==='twinkle'?(Math.random()-.5)*.12:(.28+Math.random()*.65)),
+        col:p.cols[Math.floor(Math.random()*p.cols.length)],
+        a:.22+Math.random()*.5,rot:Math.random()*6.28,ph:Math.random()*6.28
+      }));
     };
     resize();window.addEventListener('resize',resize,{passive:true});
     const burst=()=>{
-      const bx=w*(.15+.7*Math.random()),by=h*(.12+.42*Math.random()),c1=cols[Math.floor(Math.random()*cols.length)],c2=cols[Math.floor(Math.random()*cols.length)];
-      for(let i=0;i<28;i++){const a=(Math.PI*2*i)/28+Math.random()*.15,sp=.9+Math.random()*2.6;parts.push({x:bx,y:by,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,decay:.012+Math.random()*.01,r:1.1+Math.random()*2.1,col:i%2?c1:c2});}
+      const bx=w*(.15+.7*Math.random()),by=h*(.12+.42*Math.random());
+      const c1=p.cols[Math.floor(Math.random()*p.cols.length)],c2=p.cols[Math.floor(Math.random()*p.cols.length)];
+      for(let i=0;i<26;i++){const a=(Math.PI*2*i)/26+Math.random()*.15,sp=.9+Math.random()*2.5;parts.push({x:bx,y:by,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,decay:.012+Math.random()*.01,r:1.1+Math.random()*2.1,col:i%2?c1:c2});}
     };
-    burst();let tick=0;
+    if(p.mode==='fireworks')burst();
     const loop=()=>{
-      if(Date.now()>=NY_END){cv.remove();return;}
+      if(Date.now()>endMs){clearFestival();return;}
       ctx.clearRect(0,0,w,h);
-      for(const k of conf){k.x+=k.vx;k.y+=k.vy;k.rot+=.02;if(k.y>h+8){k.y=-8;k.x=Math.random()*w;}if(k.x<-8)k.x=w+8;if(k.x>w+8)k.x=-8;ctx.globalAlpha=k.a;ctx.fillStyle=k.col;ctx.save();ctx.translate(k.x,k.y);ctx.rotate(k.rot);ctx.fillRect(-k.r,-k.r*.55,k.r*2,k.r*1.1);ctx.restore();}
-      for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.02;p.vx*=.986;p.life-=p.decay;if(p.life<=0){parts.splice(i,1);continue;}ctx.globalAlpha=p.life;ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);ctx.fill();}
-      ctx.globalAlpha=1;tick++;if(tick%(Date.now()>=NY_START?90:150)===0)burst();
-      requestAnimationFrame(loop);
+      for(const k of flakes){
+        k.x+=k.vx;k.y+=k.vy;k.rot+=.02;k.ph+=.045;
+        if(k.y>h+10){k.y=-10;k.x=Math.random()*w;}
+        if(k.y<-10){k.y=h+10;k.x=Math.random()*w;}
+        if(k.x<-10)k.x=w+10;if(k.x>w+10)k.x=-10;
+        const alpha=p.mode==='twinkle'?Math.max(.08,k.a*(.5+.5*Math.sin(k.ph))):k.a;
+        ctx.globalAlpha=alpha;ctx.fillStyle=k.col;
+        if(p.mode==='snow'||p.mode==='rise_warm'||p.mode==='twinkle'){
+          ctx.beginPath();ctx.arc(k.x,k.y,k.r,0,6.28);ctx.fill();
+        }else{
+          ctx.save();ctx.translate(k.x,k.y);ctx.rotate(k.rot);ctx.fillRect(-k.r,-k.r*.55,k.r*2,k.r*1.1);ctx.restore();
+        }
+      }
+      for(let i=parts.length-1;i>=0;i--){
+        const pt=parts[i];pt.x+=pt.vx;pt.y+=pt.vy;pt.vy+=.02;pt.vx*=.986;pt.life-=pt.decay;
+        if(pt.life<=0){parts.splice(i,1);continue;}
+        ctx.globalAlpha=pt.life;ctx.fillStyle=pt.col;ctx.beginPath();ctx.arc(pt.x,pt.y,pt.r,0,6.28);ctx.fill();
+      }
+      ctx.globalAlpha=1;tick++;
+      if(p.mode==='fireworks'&&tick%145===0)burst();
+      activeFestRaf=requestAnimationFrame(loop);
     };
-    requestAnimationFrame(loop);
+    activeFestRaf=requestAnimationFrame(loop);
   }
-  const orb=document.createElement('button');orb.id='vfsNyOrb';orb.type='button';orb.setAttribute('aria-label','New Year 2027 Countdown & Festive Offers');
+
+  /* Mount Orb strictly inside #top Hero (NEVER fixed over Services/Card 04!) */
+  const orb=document.createElement('button');
+  orb.id='vfsFestOrb';orb.type='button';
+  orb.setAttribute('aria-label',`${f.greeting||key} ${f.year||''}`);
+  orb.style.setProperty('--vfs-orb-ring',p.ring);
+  orb.style.setProperty('--vfs-orb-tint',p.tint);
+  orb.style.setProperty('--vfs-orb-glow',p.glow);
   orb.innerHTML='<div class="vfs-orb"><div class="vfs-r2"></div><div class="vfs-r1"></div><div class="vfs-core" id="vfsOrbCore"></div></div>';
-  document.body.appendChild(orb);
-  const core=document.getElementById('vfsOrbCore');let lastS=-1;
+  hero.appendChild(orb);
+  const core=document.getElementById('vfsOrbCore');
+  const yrNum=parseInt(f.year||'2027',10)||2027;
+  const nyStart=key==='NEW_YEAR'?new Date(`${yrNum}-01-01T00:00:00+05:30`).getTime():0;
+  let lastS=-1;
   const updOrb=()=>{
     const t=Date.now();
-    if(t>=NY_END){orb.remove();return;}
-    if(t>=NY_START){
-      core.innerHTML='<div class="vfs-ny-txt">Happy<br>New Year</div><div class="vfs-yr">2027</div>';
-    }else{
-      const d=Math.max(0,NY_START-t),hh=Math.floor(d/36e5),mm=Math.floor((d%36e5)/6e4),ss=Math.floor((d%6e4)/1000);
+    if(t>endMs){clearFestival();return;}
+    if(key==='NEW_YEAR' && t<nyStart){
+      const d=Math.max(0,nyStart-t),hh=Math.floor(d/36e5),mm=Math.floor((d%36e5)/6e4),ss=Math.floor((d%6e4)/1000);
       if(!document.getElementById('vfsOrbS')){
-        core.innerHTML=`<div class="vfs-tag">✦ COUNTDOWN</div><div class="vfs-yr">2027</div><div class="vfs-mini"><span id="vfsOrbH">${String(hh).padStart(2,'0')}</span>h:<span id="vfsOrbM">${String(mm).padStart(2,'0')}</span>m:<b id="vfsOrbS">${String(ss).padStart(2,'0')}</b>s</div>`;
+        core.innerHTML=`<div class="vfs-tag">✦ COUNTDOWN</div><div class="vfs-yr">${esc(yrNum)}</div><div class="vfs-mini"><span id="vfsOrbH">${String(hh).padStart(2,'0')}</span>h:<span id="vfsOrbM">${String(mm).padStart(2,'0')}</span>m:<b id="vfsOrbS">${String(ss).padStart(2,'0')}</b>s</div>`;
       }else{
         document.getElementById('vfsOrbH').textContent=String(hh).padStart(2,'0');
         document.getElementById('vfsOrbM').textContent=String(mm).padStart(2,'0');
         if(ss!==lastS){lastS=ss;const se=document.getElementById('vfsOrbS');se.textContent=String(ss).padStart(2,'0');se.classList.remove('tick');void se.offsetWidth;se.classList.add('tick');}
       }
+    }else{
+      core.innerHTML=`<div class="vfs-icon">${p.icon}</div><div class="vfs-ny-txt" style="${key==='TAMIL_NEW_YEAR'?'text-transform:none;letter-spacing:0;font-size:8px':''}">${esc(f.greeting||key.replace(/_/g,' '))}</div><div class="vfs-yr" style="font-size:19px">${esc(f.year||'')}</div>${f.subtext?`<div class="vfs-fsub">${esc(f.subtext)}</div>`:''}`;
     }
   };
-  updOrb();setInterval(updOrb,1000);
-  orb.onclick=()=>{const m=document.getElementById('vfsOfferModal');if(m)m.classList.add('open');};
+  updOrb();
+  if(key==='NEW_YEAR')activeFestTimer=setInterval(updOrb,1000);
+  orb.onclick=()=>{const m=document.getElementById('vfsOfferModal');if(m&&document.querySelector('#vfsOfferGrid .vfs-o-card'))setOfferModalOpen(true);};
 }
 
-/* 2. SLIM 44px OFFER RIBBON + ZERO-PUBLIC-PRICE OFFER DRAWER (Sheet-driven, auto-expires 15 Jan 2027 IST) */
-const DEFAULT_OFFERS=[
-  {id:'OFFER-01',badge:'SPECIAL LAUNCH PRICE',title:'Single Ad Poster',desc:'One custom promotional poster tailored for local businesses and startups.',cta:'GET SPECIAL PRICE'},
-  {id:'OFFER-02',badge:'SAVE 16.6%',title:'Starter Meta Creative Pack',desc:'3 custom ad posters, 2 headline options, ad copy and 1 revision.',cta:'CLAIM THIS OFFER'},
-  {id:'OFFER-03',badge:'UP TO 40% OFF • BEST VALUE',title:'Small Business Starter Pack',desc:'10 promotional posters (8 regular + 2 bonus) + 4 image-based promotional videos (14 total deliverables).',cta:'CLAIM FESTIVAL OFFER',best:true},
-  {id:'OFFER-04',badge:'1 BONUS POSTER',title:'AI Product Reel',desc:'15–20s AI Product Reel plus 1 matching bonus promotional poster.',cta:'UNLOCK FESTIVAL BENEFIT'},
-  {id:'OFFER-05',badge:'2 BONUS POSTERS',title:'AI Commercial Reel',desc:'30s AI Commercial Reel plus 2 matching bonus promotional posters.',cta:'CLAIM BONUS CREATIVES'},
-  {id:'OFFER-06',badge:'BONUS SHORT TEASER',title:'Brand Story / Launch Film',desc:'Brand story or launch film plus 1 short teaser cut from the approved master film.',cta:'GET FESTIVAL BENEFIT'},
-  {id:'OFFER-07',badge:'2 BONUS FESTIVAL CREATIVES',title:'Monthly Social Media Packages',desc:'Organic Starter, Pro and Pro+ — 2 bonus festival creatives on first eligible booked month.',cta:'EXPLORE MONTHLY OFFERS'}
-];
+/* 2. HEADLESS BANNER RIBBON & OFFER DRAWER (ZERO hardcoded 40%!) */
+let bannerMeta={badge:'',pct:'',market:'',subtitle:'',cta:'View Offers',expires:''};
+function setOfferModalOpen(open){
+  const m=buildModal();
+  m.classList.toggle('open',!!open);
+  document.documentElement.classList.toggle('vfs-modal-lock',!!open);
+  document.body.classList.toggle('vfs-modal-lock',!!open);
+}
 function buildModal(){
   let m=document.getElementById('vfsOfferModal');if(m)return m;
   m=document.createElement('div');m.id='vfsOfferModal';
-  m.innerHTML=`<div class="vfs-m-box"><button class="vfs-m-close" type="button" aria-label="Close">×</button><div class="eyebrow" style="margin-bottom:4px">New Year &amp; Pongal 2027 · 30 Dec 2026 – 15 Jan 2027 (IST)</div><h3 class="vfs-m-title">Save up to 40%* on Festive Packages</h3><p style="margin:0;font-size:12.5px;color:rgba(226,232,240,.78)">India-only seasonal benefits — zero public pricing shown. Click any offer to enquire.</p><div class="vfs-o-grid" id="vfsOfferGrid"></div><p class="vfs-m-note">*Maximum savings compared with equivalent posters ordered individually under selected India packages. Subject to confirmed scope and advance booking.</p></div>`;
-  m.addEventListener('click',e=>{if(e.target===m||e.target.classList.contains('vfs-m-close'))m.classList.remove('open');});
+  m.innerHTML=`<div class="vfs-m-box"><button class="vfs-m-close" type="button" aria-label="Close">×</button><div class="eyebrow" id="vfsMEye" style="margin-bottom:4px">Seasonal Benefits</div><h3 class="vfs-m-title" id="vfsMTitle">Festive Packages</h3><p id="vfsMSub" style="margin:0;font-size:12.5px;color:rgba(226,232,240,.78)">Zero public pricing shown. Click any offer to enquire.</p><div class="vfs-o-grid" id="vfsOfferGrid"></div><p class="vfs-m-note">*Savings compared with equivalent items ordered individually under selected packages. Subject to confirmed scope and advance booking.</p></div>`;
+  const box=m.querySelector('.vfs-m-box');
+  box.addEventListener('wheel',e=>{e.stopPropagation();},{passive:true});
+  box.addEventListener('touchmove',e=>{e.stopPropagation();},{passive:true});
+  m.addEventListener('click',e=>{if(e.target===m||e.target.classList.contains('vfs-m-close'))setOfferModalOpen(false);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open'))setOfferModalOpen(false);});
   document.body.appendChild(m);return m;
 }
+function syncModalHead(){
+  buildModal();
+  const eye=document.getElementById('vfsMEye'),ti=document.getElementById('vfsMTitle'),sb=document.getElementById('vfsMSub');
+  if(eye)eye.textContent=[bannerMeta.badge,bannerMeta.market].filter(Boolean).join(' · ')||'Seasonal Benefits';
+  if(ti)ti.textContent=bannerMeta.pct?`${bannerMeta.pct} on Festive Packages`:'Festive Packages';
+  if(sb)sb.textContent=bannerMeta.subtitle||'Zero public pricing shown. Click any offer to enquire.';
+}
 function fillOffers(list){
-  buildModal();const g=document.getElementById('vfsOfferGrid');if(!g)return;
+  syncModalHead();const g=document.getElementById('vfsOfferGrid');if(!g)return;
   g.innerHTML=list.map(o=>`<div class="vfs-o-card ${o.best?'best':''}"><div><span class="vfs-o-badge">${esc(o.badge)}</span><h4>${esc(o.title)}</h4><p>${esc(o.desc)}</p></div><a class="vfs-o-cta" href="https://wa.me/917530072499?text=${encodeURIComponent('Hi VelanFrame Studio, I would like to enquire about '+o.id+' - '+o.title)}" target="_blank" rel="noopener">${esc(o.cta||'ENQUIRE NOW')} →</a></div>`).join('');
 }
-function renderRibbon(badgeText,ctaText,expires){
-  if(expires && new Date(expires+'T23:59:59+05:30').getTime()<Date.now())return;
+function renderRibbon(meta){
   const host=document.getElementById('vfsOfferBanner');if(!host)return;
-  host.innerHTML=`<div class="vfs-ribbon"><div class="vfs-ribbon-l"><span class="vfs-sp">✦</span><span class="vfs-ribbon-tag">${esc(badgeText||'Exclusive · New Year & Pongal 2027')}</span><span class="vfs-dot">·</span><span class="vfs-pct">Save up to 40%*</span><span class="vfs-dot">·</span><span class="vfs-sub">India Only</span><span class="vfs-sp d2">✦</span></div><button type="button" class="btn primary" id="vfsOpenOffers">${esc(ctaText||'View Offers')} →</button></div>`;
+  if(!meta||!inWindow('',meta.expires)){host.innerHTML='';host.hidden=true;return;}
+  bannerMeta={...bannerMeta,...meta};
+  syncModalHead();
+  const parts=[`<span class="vfs-sp">✦</span>`];
+  if(meta.badge)parts.push(`<span class="vfs-ribbon-tag">${esc(meta.badge)}</span>`);
+  if(meta.pct)parts.push(`<span class="vfs-dot">·</span><span class="vfs-pct">${esc(meta.pct)}</span>`);
+  if(meta.market)parts.push(`<span class="vfs-dot">·</span><span class="vfs-sub">${esc(meta.market)}</span>`);
+  parts.push(`<span class="vfs-sp d2">✦</span>`);
+  host.innerHTML=`<div class="vfs-ribbon"><div class="vfs-ribbon-l">${parts.join('')}</div><button type="button" class="btn primary" id="vfsOpenOffers">${esc(meta.cta||'View Offers')} →</button></div>`;
   host.hidden=false;
-  const b=document.getElementById('vfsOpenOffers');if(b)b.onclick=()=>buildModal().classList.add('open');
+  const b=document.getElementById('vfsOpenOffers');if(b)b.onclick=()=>setOfferModalOpen(true);
 }
-fillOffers(DEFAULT_OFFERS);
-if(location.protocol==='file:'||typeof fetch!=='function'){renderRibbon('Exclusive · New Year & Pongal 2027','View Offers','2027-01-15');return;}
-fetch(csvUrl('Banners'),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(txt=>{
-  if(!txt){renderRibbon('Exclusive · New Year & Pongal 2027','View Offers','2027-01-15');return;}
-  const rows=parseCSV(txt);if(rows.length<2)return;
-  const h=rows[0].map(x=>x.trim().toLowerCase()),ix=k=>h.findIndex(v=>v.includes(k));
-  for(let i=1;i<rows.length;i++){
-    const rw=rows[i];const act=(rw[ix('active')]||'').trim().toUpperCase();
-    if(act==='YES'||act==='TRUE'||act==='1'){
-      renderRibbon(rw[ix('badge')]||'NEW YEAR & PONGAL 2027',rw[ix('cta_text')]||'Explore Festive Offers',(rw[ix('expires')]||'2027-01-15').trim());
+
+/* 3. LIVE SHEET SYNC FOR ALL 4 CONTROLLER TABS (Festivals, Banners, Offers, Services) */
+const loadTab=tab=>fetch(csvUrl(tab),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>t?parseCSV(t):[]).catch(()=>[]);
+
+if(location.protocol!=='file:'&&typeof fetch==='function'){
+  /* A. Festivals */
+  loadTab('Festivals').then(rows=>{
+    if(rows.length<2)return;
+    const h=rows[0].map(x=>x.trim().toLowerCase()),ix=k=>h.findIndex(v=>v.includes(k));
+    const now=Date.now();
+    for(let i=1;i<rows.length;i++){
+      const rw=rows[i];
+      if(!isYes(rw[ix('active')]))continue;
+      const start=(rw[ix('start')]||'').trim(),expiry=(rw[ix('expiry')]||'').trim();
+      if(!inWindow(start,expiry,now))continue;
+      startFestival({
+        preset:(rw[ix('preset')]||'NEW_YEAR').trim(),
+        year:(rw[ix('year')]||'2027').trim(),
+        greeting:(rw[ix('greeting')]||'').trim(),
+        subtext:(rw[ix('subtext')]||'').trim(),
+        start,expiry
+      });
       break;
     }
-  }
-}).catch(()=>renderRibbon('Exclusive · New Year & Pongal 2027','View Offers','2027-01-15'));
-fetch(csvUrl('Offers'),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(txt=>{
-  if(!txt)return;
-  const rows=parseCSV(txt);if(rows.length<2)return;
-  const h=rows[0].map(x=>x.trim().toLowerCase()),ix=k=>h.findIndex(v=>v.includes(k));
-  const items=[];
-  for(let i=1;i<rows.length;i++){
-    const rw=rows[i];const act=(rw[ix('active')]||'YES').trim().toUpperCase();
-    if(act!=='YES'&&act!=='TRUE'&&act!=='1')continue;
-    const exp=(rw[ix('expiry')]||'').trim();
-    if(exp&&new Date(exp+'T23:59:59+05:30').getTime()<Date.now())continue;
-    const id=(rw[ix('offer_id')]||'').trim();const title=(rw[ix('title')]||'').trim();if(!title)continue;
-    const hl=(rw[ix('highlight')]||'').trim();
-    items.push({id,badge:(rw[ix('badge')]||'OFFER').trim()+(hl&&/best value/i.test(hl)?' • BEST VALUE':''),title,desc:(rw[ix('benefits')]||'').trim(),cta:(rw[ix('cta_text')]||'ENQUIRE NOW').trim(),best:/best value/i.test(hl)});
-  }
-  if(items.length)fillOffers(items);
-}).catch(()=>{});
+  });
+
+  /* B. Banners (reads Badge, Subtitle, CTA_Text, Expires, Offer_Pct, Market — ZERO hardcoded %!) */
+  loadTab('Banners').then(rows=>{
+    if(rows.length<2){renderRibbon(null);return;}
+    const h=rows[0].map(x=>x.trim().toLowerCase()),ix=k=>h.findIndex(v=>v.includes(k));
+    let found=null;
+    for(let i=1;i<rows.length;i++){
+      const rw=rows[i];
+      if(!isYes(rw[ix('active')]))continue;
+      const exp=(rw[ix('expire')]||'').trim();
+      if(!inWindow('',exp))continue;
+      found={
+        badge:(rw[ix('badge')]||'').trim(),
+        subtitle:(rw[ix('subtitle')]||'').trim(),
+        cta:(rw[ix('cta')]||'View Offers').trim(),
+        expires:exp,
+        pct:(ix('offer_pct')>=0?(rw[ix('offer_pct')]||'').trim():''),
+        market:(ix('market')>=0?(rw[ix('market')]||'').trim():'')
+      };
+      break;
+    }
+    renderRibbon(found);
+  });
+
+  /* C. Offers */
+  loadTab('Offers').then(rows=>{
+    if(rows.length<2)return;
+    const h=rows[0].map(x=>x.trim().toLowerCase()),ix=k=>h.findIndex(v=>v.includes(k));
+    const items=[];
+    for(let i=1;i<rows.length;i++){
+      const rw=rows[i];
+      if(ix('active')>=0 && !isYes(rw[ix('active')]))continue;
+      const exp=ix('expiry')>=0?(rw[ix('expiry')]||'').trim():'';
+      if(exp && !inWindow('',exp))continue;
+      const id=ix('offer_id')>=0?(rw[ix('offer_id')]||'').trim():'';
+      const title=ix('title')>=0?(rw[ix('title')]||'').trim():'';if(!title)continue;
+      const hl=ix('highlight')>=0?(rw[ix('highlight')]||'').trim():'';
+      const isBest=/best value/i.test(hl);
+      items.push({
+        id,
+        badge:(ix('badge')>=0?(rw[ix('badge')]||'OFFER').trim():'OFFER')+(isBest?' • BEST VALUE':''),
+        title,
+        desc:ix('benefit')>=0?(rw[ix('benefit')]||'').trim():'',
+        cta:ix('cta')>=0?(rw[ix('cta')]||'ENQUIRE NOW').trim():'ENQUIRE NOW',
+        best:isBest
+      });
+    }
+    if(items.length)fillOffers(items);
+  });
+
+  /* D. Services ON/OFF + Per-Card Offer Badge */
+  loadTab('Services').then(rows=>{
+    if(rows.length<2)return;
+    const h=rows[0].map(x=>x.trim().toLowerCase()),ix=k=>h.findIndex(v=>v.includes(k));
+    const iActive=ix('active')>=0?ix('active'):ix('show');
+    const iTitle=ix('title')>=0?ix('title'):(ix('name')>=0?ix('name'):ix('category'));
+    const iOffer=ix('offer');
+    const cards=[...document.querySelectorAll('#services .suite button.entry')];
+    const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
+    for(let i=1;i<rows.length;i++){
+      const rw=rows[i];
+      const name=iTitle>=0?(rw[iTitle]||'').trim():'';
+      if(!name)continue;
+      const nKey=norm(name);
+      const match=cards.find(c=>{
+        const st=c.querySelector('strong');
+        return st && (norm(st.textContent).includes(nKey)||nKey.includes(norm(st.textContent)));
+      });
+      if(!match)continue;
+      if(iActive>=0 && !isYes(rw[iActive])){
+        match.style.display='none';
+        match.setAttribute('data-vfs-hidden','1');
+      }else{
+        match.style.display='';
+        match.removeAttribute('data-vfs-hidden');
+      }
+      const badge=iOffer>=0?(rw[iOffer]||'').trim():'';
+      let tag=match.querySelector('.vfs-card-offer');
+      if(badge && !/^no$|^none$|^off$|^0$/i.test(badge)){
+        if(!tag){tag=document.createElement('span');tag.className='vfs-card-offer';match.appendChild(tag);}
+        tag.textContent=badge;
+      }else if(tag){tag.remove();}
+    }
+  });
+}
 })();
 </script>
 </body></html>
