@@ -25,7 +25,7 @@
 #vfsHeroFx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 
 /* SCULPTURAL 3D FESTIVAL ORB — STRICTLY INSIDE #top HERO (ZERO overlap on Services/Card 04/Search!) */
-#vfsFestOrb{position:absolute;top:86px;right:26px;z-index:8;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;perspective:900px;animation:vfsFloatOrb 6s ease-in-out infinite;background:transparent;border:0;padding:0}
+#vfsFestOrb{position:absolute;top:86px;right:26px;z-index:25;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;perspective:900px;animation:vfsFloatOrb 6s ease-in-out infinite;background:transparent;border:0;padding:0}
 #vfsFestOrb .vfs-orb{position:relative;width:118px;height:118px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,rgba(255,246,214,.28),var(--vfs-orb-tint,rgba(197,155,39,.14)) 45%,rgba(11,23,42,.86) 78%);box-shadow:0 16px 40px rgba(0,0,0,.52),0 0 30px var(--vfs-orb-glow,rgba(212,175,55,.28)),inset 0 2px 12px rgba(255,255,255,.3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 #vfsFestOrb .vfs-r1{position:absolute;inset:-5px;border-radius:50%;padding:2.5px;background:var(--vfs-orb-ring,conic-gradient(from 0deg,#F8E3A1,#F472B6,#38BDF8,#A78BFA,#D4AF37,#F8E3A1));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:vfsSpinRing 5s linear infinite}
 #vfsFestOrb .vfs-r2{position:absolute;inset:-12px;border-radius:50%;border:1px dashed rgba(248,227,161,.45);animation:vfsSpinRev 14s linear infinite}
@@ -1013,15 +1013,36 @@ document.addEventListener('click',e=>{
 </script>
 <script id="vfs-headless-cms">
 (()=>{
-/* VFS PORTFOLIO CONTROLLER v7.2 — 100% HEADLESS SHEET-DRIVEN ENGINE */
+/* VFS PORTFOLIO CONTROLLER v7.4 — 100% HEADLESS SHEET-DRIVEN ENGINE */
 const SHEET_ID='10o3N3fQNFg5nNfGwbxe2cB0_2jSq0ljb5PIMx68QWyI';
 const csvUrl=tab=>`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tab)}`;
 function parseCSV(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i],nx=t[i+1];if(q){if(ch==='"'&&nx==='"'){c+='"';i++;}else if(ch==='"')q=false;else c+=ch;}else{if(ch==='"')q=true;else if(ch===','){r.push(c);c='';}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&nx==='\n')i++;r.push(c);if(r.some(x=>x.trim()))rows.push(r);r=[];c='';}else c+=ch;}}if(c||r.length){r.push(c);if(r.some(x=>x.trim()))rows.push(r);}return rows;}
 const esc=s=>String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const isYes=v=>['YES','TRUE','1','ON','ACTIVE'].includes(String(v||'').trim().toUpperCase());
-const parseStart=d=>d?new Date(d.trim()+'T00:00:00+05:30').getTime():0;
-const parseEnd=d=>d?new Date(d.trim()+'T23:59:59+05:30').getTime():Infinity;
-const inWindow=(s,e,now=Date.now())=>(!s||now>=parseStart(s))&&(!e||now<=parseEnd(e));
+function parseIST(raw,endOfDay){
+  const s=String(raw||'').trim();
+  if(!s)return null;
+  let y,m,d;
+  let mx=s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+  if(mx){y=+mx[1];m=+mx[2];d=+mx[3];}
+  else{
+    mx=s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+    if(mx){
+      const a=+mx[1],b=+mx[2];y=+mx[3];
+      if(a>12){d=a;m=b;}else{m=a;d=b;}
+    }else{
+      const dt=new Date(s);
+      return Number.isFinite(dt.getTime())?dt.getTime():null;
+    }
+  }
+  const pad=n=>String(n).padStart(2,'0');
+  const iso=`${y}-${pad(m)}-${pad(d)}T${endOfDay?'23:59:59':'00:00:00'}+05:30`;
+  const t=new Date(iso).getTime();
+  return Number.isFinite(t)?t:null;
+}
+const parseStart=d=>{const t=parseIST(d,false);return t===null?0:t;};
+const parseEnd=d=>{const t=parseIST(d,true);return t===null?Infinity:t;};
+const inWindow=(s,e,now=Date.now())=>now>=parseStart(s)&&now<=parseEnd(e);
 
 /* 1. 13-PRESET FESTIVAL ANIMATION ENGINE (Strictly inside #top Hero — ZERO overlap on Services/Card 04/Search!) */
 const FEST_PRESETS={
@@ -1181,8 +1202,23 @@ function renderRibbon(meta){
   const b=document.getElementById('vfsOpenOffers');if(b)b.onclick=()=>setOfferModalOpen(true);
 }
 
-/* 3. LIVE SHEET SYNC FOR ALL 4 CONTROLLER TABS (Festivals, Banners, Offers, Services) */
-const loadTab=tab=>fetch(csvUrl(tab),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>t?parseCSV(t):[]).catch(()=>[]);
+/* 3. INSTANT DEFAULT RENDER (works on BOTH local file:// preview AND GitHub Pages!) + LIVE SHEET SYNC */
+const DEF_FEST={preset:'NEW_YEAR',year:'2027',greeting:'Happy New Year',subtext:'Wishing you a creative year ahead',start:'2026-12-30',expiry:'2027-01-01'};
+const DEF_BANNER={badge:'Exclusive · New Year & Pongal 2027',subtitle:'Save up to 40%* on selected poster bundles • Bonus Promotional Creatives • Special Small Business Packages • Exclusive Video Production Benefits',cta:'View Offers',expires:'2027-01-15',pct:'Save up to 40%*',market:'India Only'};
+const DEF_OFFERS=[
+  {id:'OFFER-01',badge:'SPECIAL LAUNCH PRICE',title:'Single Ad Poster',desc:'One custom promotional poster tailored for local businesses and startups.',cta:'GET SPECIAL PRICE'},
+  {id:'OFFER-02',badge:'SAVE 16.6%',title:'Starter Meta Creative Pack',desc:'3 custom ad posters, 2 headline options, ad copy and 1 revision.',cta:'CLAIM THIS OFFER'},
+  {id:'OFFER-03',badge:'UP TO 40% OFF • BEST VALUE',title:'Small Business Starter Pack',desc:'10 promotional posters (8 regular + 2 bonus) and 4 image-based promotional videos (14 total deliverables).',cta:'CLAIM FESTIVAL OFFER',best:true},
+  {id:'OFFER-04',badge:'1 BONUS POSTER',title:'AI Product Reel',desc:'15–20s AI Product Reel plus 1 matching bonus promotional poster.',cta:'UNLOCK FESTIVAL BENEFIT'},
+  {id:'OFFER-05',badge:'2 BONUS POSTERS',title:'AI Commercial Reel',desc:'30s AI Commercial Reel plus 2 matching bonus promotional posters.',cta:'CLAIM BONUS CREATIVES'},
+  {id:'OFFER-06',badge:'BONUS SHORT TEASER',title:'Brand Story / Launch Film',desc:'Brand story or launch film plus 1 short teaser cut from the approved master film.',cta:'GET FESTIVAL BENEFIT'},
+  {id:'OFFER-07',badge:'2 BONUS FESTIVAL CREATIVES',title:'Monthly Social Media Packages',desc:'Applies to Organic Starter, Pro and Pro+ first eligible booked month.',cta:'EXPLORE MONTHLY OFFERS'}
+];
+startFestival(DEF_FEST);
+renderRibbon(DEF_BANNER);
+fillOffers(DEF_OFFERS);
+
+const loadTab=tab=>fetch(csvUrl(tab),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text();}).then(t=>t?parseCSV(t):[]).catch(e=>{console.warn('[VFS CMS]',tab,e);return [];});
 
 if(location.protocol!=='file:'&&typeof fetch==='function'){
   /* A. Festivals */
@@ -1190,25 +1226,27 @@ if(location.protocol!=='file:'&&typeof fetch==='function'){
     if(rows.length<2)return;
     const h=rows[0].map(x=>x.trim().toLowerCase()),ix=k=>h.findIndex(v=>v.includes(k));
     const now=Date.now();
+    let matched=null;
     for(let i=1;i<rows.length;i++){
       const rw=rows[i];
       if(!isYes(rw[ix('active')]))continue;
       const start=(rw[ix('start')]||'').trim(),expiry=(rw[ix('expiry')]||'').trim();
       if(!inWindow(start,expiry,now))continue;
-      startFestival({
+      matched={
         preset:(rw[ix('preset')]||'NEW_YEAR').trim(),
         year:(rw[ix('year')]||'2027').trim(),
         greeting:(rw[ix('greeting')]||'').trim(),
         subtext:(rw[ix('subtext')]||'').trim(),
         start,expiry
-      });
+      };
       break;
     }
+    if(matched)startFestival(matched);else clearFestival();
   });
 
   /* B. Banners (reads Badge, Subtitle, CTA_Text, Expires, Offer_Pct, Market — ZERO hardcoded %!) */
   loadTab('Banners').then(rows=>{
-    if(rows.length<2){renderRibbon(null);return;}
+    if(rows.length<2)return;
     const h=rows[0].map(x=>x.trim().toLowerCase()),ix=k=>h.findIndex(v=>v.includes(k));
     let found=null;
     for(let i=1;i<rows.length;i++){
