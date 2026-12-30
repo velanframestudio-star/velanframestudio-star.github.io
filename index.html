@@ -71,21 +71,32 @@
 }
 @media(max-width:760px){
   #vfsFestOrb{top:74px;right:10px;transform:scale(.62);transform-origin:top right}
-  #services .section-head{margin-bottom:10px!important;gap:8px!important}
-  .vfs-ribbon{width:100%;height:34px!important;min-height:34px!important;border-radius:999px!important;flex-wrap:nowrap!important;padding:2px 3px 2px 9px!important;gap:6px!important}
-  .vfs-ribbon-l{flex-wrap:nowrap!important;white-space:nowrap!important;gap:5px!important;overflow:hidden}
-  .vfs-ribbon-tag{font-size:9.5px!important;max-width:108px}
+  #services{padding:8px 0!important}
+  #services .section-head{margin-bottom:6px!important;gap:5px!important}
+  #services .section-head h2{font-size:clamp(22px,6.2vw,28px)!important;margin:0!important}
+  #vfsOfferBanner{margin-top:2px!important}
+  .vfs-ribbon{width:100%;height:30px!important;min-height:30px!important;border-radius:999px!important;flex-wrap:nowrap!important;padding:2px 3px 2px 8px!important;gap:5px!important}
+  .vfs-ribbon-l{flex-wrap:nowrap!important;white-space:nowrap!important;gap:4px!important;overflow:hidden}
+  .vfs-ribbon-tag{font-size:9px!important;max-width:112px}
   .vfs-sub,.vfs-sp.d2,.vfs-dot{display:none!important}
-  .vfs-pct{font-size:9px!important;padding:2px 6px!important}
-  .vfs-ribbon .btn.primary{height:26px!important;padding:0 9px!important;font-size:9.5px!important}
-  .vfs-card-offer{font-size:8px;padding:2px 6px;top:7px;right:7px}
+  .vfs-pct{font-size:8.5px!important;padding:2px 6px!important}
+  .vfs-ribbon .btn.primary{height:24px!important;padding:0 8px!important;font-size:9px!important}
+  #services .suite{gap:8px!important}
+  #services .suite .entry{min-height:0!important;aspect-ratio:1 / 1.06!important}
+  #services .suite .entry .cap{padding:8px 9px!important}
+  #services .suite .entry .cap strong{font-size:13.5px!important;line-height:1.15!important}
+  #services .suite .entry .cap span{font-size:10.5px!important;line-height:1.25!important}
+  #services .quick,#services [class*="quick"]{margin-top:6px!important;gap:6px!important;flex-wrap:wrap!important}
+  #services .quick a,#services .quick button,#services [class*="quick"] a,#services [class*="quick"] button{padding:5px 9px!important;font-size:10px!important}
+  .vfs-card-offer{font-size:8px;padding:2px 6px;top:6px;right:6px}
 }
 
 /* Offer Drawer Modal (ZERO public prices!) */
-#vfsOfferModal{position:fixed;inset:0;z-index:9999;background:rgba(4,9,18,.88);display:none;align-items:center;justify-content:center;padding:14px;overscroll-behavior:contain;touch-action:none}
+#vfsOfferModal{position:fixed;inset:0;z-index:99999;background:rgba(4,9,18,.90);display:none;align-items:center;justify-content:center;padding:12px;overscroll-behavior:contain}
 #vfsOfferModal.open{display:flex}
-.vfs-m-box{position:relative;width:100%;max-width:860px;max-height:86dvh;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;border-radius:22px;padding:22px;background:radial-gradient(ellipse at 90% 10%,rgba(197,155,39,.22),rgba(11,23,42,.99) 55%);border:1px solid rgba(212,175,55,.45);box-shadow:0 30px 80px rgba(0,0,0,.65);color:#F5F1E8;transform:translateZ(0);will-change:scroll-position}
-html.vfs-modal-lock,body.vfs-modal-lock{overflow:hidden!important;overscroll-behavior:none!important}
+.vfs-m-box{position:relative;width:100%;max-width:860px;max-height:86dvh;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y;border-radius:20px;padding:20px 16px;background:radial-gradient(ellipse at 90% 10%,rgba(197,155,39,.22),rgba(11,23,42,.99) 55%);border:1px solid rgba(212,175,55,.45);box-shadow:0 30px 80px rgba(0,0,0,.65);color:#F5F1E8}
+html.vfs-modal-lock{scroll-snap-type:none!important;overflow:hidden!important;overscroll-behavior:none!important}
+body.vfs-modal-lock{scroll-snap-type:none!important;overflow:hidden!important;overscroll-behavior:none!important}
 .vfs-m-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#F5F1E8;font-size:18px;cursor:pointer;line-height:1}
 .vfs-m-title{font-size:clamp(22px,3vw,28px);font-weight:800;margin:6px 0;background:linear-gradient(90deg,#FFF6D6,#D4AF37,#F472B6,#FBBF24,#FFF6D6);background-size:240% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vfsGoldShift 6s ease infinite}
 .vfs-o-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin:16px 0 12px}
@@ -1013,7 +1024,7 @@ document.addEventListener('click',e=>{
 </script>
 <script id="vfs-headless-cms">
 (()=>{
-/* VFS PORTFOLIO CONTROLLER v7.4 — 100% HEADLESS SHEET-DRIVEN ENGINE */
+/* VFS PORTFOLIO CONTROLLER v7.6 — 100% HEADLESS SHEET-DRIVEN ENGINE */
 const SHEET_ID='10o3N3fQNFg5nNfGwbxe2cB0_2jSq0ljb5PIMx68QWyI';
 const csvUrl=tab=>`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tab)}`;
 function parseCSV(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i],nx=t[i+1];if(q){if(ch==='"'&&nx==='"'){c+='"';i++;}else if(ch==='"')q=false;else c+=ch;}else{if(ch==='"')q=true;else if(ch===','){r.push(c);c='';}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&nx==='\n')i++;r.push(c);if(r.some(x=>x.trim()))rows.push(r);r=[];c='';}else c+=ch;}}if(c||r.length){r.push(c);if(r.some(x=>x.trim()))rows.push(r);}return rows;}
@@ -1159,17 +1170,40 @@ function startFestival(f){
 
 /* 2. HEADLESS BANNER RIBBON & OFFER DRAWER (ZERO hardcoded 40%!) */
 let bannerMeta={badge:'',pct:'',market:'',subtitle:'',cta:'View Offers',expires:''};
+let _vfsLockY=0,_vfsLocked=false;
 function setOfferModalOpen(open){
   const m=buildModal();
-  m.classList.toggle('open',!!open);
-  document.documentElement.classList.toggle('vfs-modal-lock',!!open);
-  document.body.classList.toggle('vfs-modal-lock',!!open);
+  if(open&&!_vfsLocked){
+    _vfsLockY=window.scrollY||window.pageYOffset||0;
+    _vfsLocked=true;
+    document.documentElement.classList.add('vfs-modal-lock');
+    document.body.classList.add('vfs-modal-lock');
+    document.body.style.position='fixed';
+    document.body.style.top=`-${_vfsLockY}px`;
+    document.body.style.left='0';
+    document.body.style.right='0';
+    document.body.style.width='100%';
+    m.classList.add('open');
+  }else if(!open&&_vfsLocked){
+    _vfsLocked=false;
+    m.classList.remove('open');
+    document.documentElement.classList.remove('vfs-modal-lock');
+    document.body.classList.remove('vfs-modal-lock');
+    document.body.style.position='';
+    document.body.style.top='';
+    document.body.style.left='';
+    document.body.style.right='';
+    document.body.style.width='';
+    window.scrollTo({top:_vfsLockY,left:0,behavior:'instant'});
+  }
 }
 function buildModal(){
   let m=document.getElementById('vfsOfferModal');if(m)return m;
   m=document.createElement('div');m.id='vfsOfferModal';
   m.innerHTML=`<div class="vfs-m-box"><button class="vfs-m-close" type="button" aria-label="Close">×</button><div class="eyebrow" id="vfsMEye" style="margin-bottom:4px">Seasonal Benefits</div><h3 class="vfs-m-title" id="vfsMTitle">Festive Packages</h3><p id="vfsMSub" style="margin:0;font-size:12.5px;color:rgba(226,232,240,.78)">Zero public pricing shown. Click any offer to enquire.</p><div class="vfs-o-grid" id="vfsOfferGrid"></div><p class="vfs-m-note">*Savings compared with equivalent items ordered individually under selected packages. Subject to confirmed scope and advance booking.</p></div>`;
   const box=m.querySelector('.vfs-m-box');
+  m.addEventListener('touchmove',e=>{if(!box.contains(e.target))e.preventDefault();},{passive:false});
+  m.addEventListener('wheel',e=>{if(!box.contains(e.target))e.preventDefault();},{passive:false});
   box.addEventListener('wheel',e=>{e.stopPropagation();},{passive:true});
   box.addEventListener('touchmove',e=>{e.stopPropagation();},{passive:true});
   m.addEventListener('click',e=>{if(e.target===m||e.target.classList.contains('vfs-m-close'))setOfferModalOpen(false);});
